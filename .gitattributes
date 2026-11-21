@@ -1,0 +1,8 @@
+# Store text files with LF in the repo; Git converts line endings on checkout
+* text=auto
+
+# Binary files
+*.zip binary
+*.png binary
+*.jpg binary
+*.msapp binary

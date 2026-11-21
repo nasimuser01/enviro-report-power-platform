@@ -1,0 +1,17 @@
+# Solution zips are build output; the unpacked source in solution/ is what we track
+out/
+*.zip
+
+# Node (code-app/, api/)
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+local.settings.json
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
