@@ -1,16 +1,27 @@
 # Progress
 
 ## Current position
-**Phase 0 – Setup**, step 3 of 5 (tools: PAC CLI, Node.js, Git)
+**Phase 0 – Setup: DONE ✅** (21 Nov 2026). Now: **Phase 1 – Data**, step 5 (sample data)
 
 ## Phase 0 checklist
 - [x] 1. Create docs files (`progress.md`, `decisions.md`, `user-stories.md`, `data-model.md`, `test-plan.md`)
 - [x] 2. Sign up for the Power Apps Developer Plan and create a developer environment with Dataverse — `EnviroReport Dev`
-- [ ] 3. Install Power Platform CLI, Node.js LTS and Git; sign in with `pac auth create`
-- [ ] 4. Create the publisher (`env`) and the `EnviroReport` solution
-- [ ] 5. Initialise the Git repo, export and unpack the empty solution into `solution/`, first commit
+- [x] 3. Install Power Platform CLI, Node.js LTS and Git; sign in with `pac auth create` — Node v24.15.0, Git 2.38.0, auth profile on EnviroReport Dev (crm6, Australia)
+- [x] 4. Create the publisher (`env`) and the `EnviroReport` solution — `envpublisher`, choice value prefix 78813, v1.0.0.0 unmanaged
+- [x] 5. Initialise the Git repo, export and unpack the empty solution into `solution/`, first commit — `a859520`
 
 **Phase 0 done when:** the empty solution exports and unpacks into the repo.
+
+## Phase 1 checklist
+- [x] 1. Design decisions: Status Reason, notes attachments, global Priority choice
+- [x] 2. Global choice `env_priority`; tables Category and Region
+- [x] 3. Report table — User/team-owned, Owner = assigned officer
+- [x] 4. Action table and relationships — Report → Action Parental
+- [ ] 5. Sample data (made-up)
+- [ ] 6. Security roles (Triage Officer, Field Officer, Manager) and tests
+- [ ] 7. Export, unpack, commit
+
+**Phase 1 done when:** each role sees only what section 5 of the proposal allows.
 
 ## Session log
 
@@ -19,9 +30,18 @@
 - Read `PROPOSAL.md` and `CLAUDE.md`
 - Created the docs files
 - Created developer environment `EnviroReport Dev` (Dataverse ready)
+- Installed PAC CLI (MSI, v2.16.1) and created auth profile for EnviroReport Dev
+- Created publisher `envpublisher` (prefix `env`) and solution `EnviroReport`
+- `git init`, exported unmanaged + managed, unpacked with `--packagetype Both`, added `.gitignore` / `.gitattributes`, first commit `a859520`
 
 **Next**
-- Step 3: install PAC CLI, Node.js LTS, Git; `pac auth create`
+- Phase 0 interview questions (3)
+- Phase 1: tables, columns, relationships, sample data, security roles
+- Push the repo to GitHub (if not done)
 
 **Open questions**
 - None
+
+**Lessons**
+- `unpack --packagetype Both` needs `X.zip` and `X_managed.zip` side by side
+- Open `.md` files in VS Code, not Word (Word lock files `~$*` are now in `.gitignore`)

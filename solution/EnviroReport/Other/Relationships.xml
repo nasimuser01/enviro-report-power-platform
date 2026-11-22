@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_env_action" />
+  <EntityRelationship Name="business_unit_env_report" />
+  <EntityRelationship Name="env_action_Report_env_report" />
+  <EntityRelationship Name="env_region_Manager_systemuser" />
+  <EntityRelationship Name="env_report_Category_env_category" />
+  <EntityRelationship Name="env_report_Region_env_region" />
+  <EntityRelationship Name="lk_env_action_createdby" />
+  <EntityRelationship Name="lk_env_action_modifiedby" />
+  <EntityRelationship Name="lk_env_category_createdby" />
+  <EntityRelationship Name="lk_env_category_modifiedby" />
+  <EntityRelationship Name="lk_env_region_createdby" />
+  <EntityRelationship Name="lk_env_region_modifiedby" />
+  <EntityRelationship Name="lk_env_report_createdby" />
+  <EntityRelationship Name="lk_env_report_modifiedby" />
+  <EntityRelationship Name="organization_env_category" />
+  <EntityRelationship Name="organization_env_region" />
+  <EntityRelationship Name="owner_env_action" />
+  <EntityRelationship Name="owner_env_report" />
+  <EntityRelationship Name="team_env_action" />
+  <EntityRelationship Name="team_env_report" />
+  <EntityRelationship Name="user_env_action" />
+  <EntityRelationship Name="user_env_report" />
+</EntityRelationships>

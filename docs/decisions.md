@@ -10,3 +10,12 @@ Short log of choices and why. Newest at the bottom.
 | 21 Nov 2026 | Install PAC CLI with the Windows MSI | Some `pac` commands (e.g. `pac data`, `pac package deploy`) only work with the Windows install, and the MSI lets us switch versions |
 | 21 Nov 2026 | Publisher `envpublisher` (display "EnviroReport Publisher"), prefix `env`, choice value prefix `78813` | Every table, column and choice value gets a recognisable, unique prefix |
 | 21 Nov 2026 | Source control with `pac solution export` + `unpack --packagetype Both` (XML format), not `clone` (YAML) | Matches the proposal; XML is the classic format most pipelines and teams still use |
+| 21 Nov 2026 | Report status uses the built-in Status Reason (Active: New, Triaged, Assigned, In Progress, Resolved · Inactive: Closed) | Native Dataverse pattern; closed reports become read-only and "Active" views work out of the box |
+| 21 Nov 2026 | Photos stored as notes attachments on Report | Power Pages form supports multiple files with a max-files setting; photos show in the model-driven timeline |
+| 21 Nov 2026 | One global choice `env_priority` (Low, Medium, High, Critical) for Category and Report | Options defined once, values always match, so a flow can copy the default priority to a report |
+| 21 Nov 2026 | Category and Region are organization-owned | Reference data that everyone reads; no per-user ownership needed |
+| 21 Nov 2026 | Report is User/team-owned; Owner = assigned officer (replaces the separate "Assigned officer" lookup). New reports are owned by a Triage team | Security roles filter rows by Owner, so Field Officer (User level) sees only own reports with native row security |
+| 21 Nov 2026 | User table removed from the solution | System table we don't customise; keeps the solution small and safe to deploy |
+| 22 Nov 2026 | Action is User/team-owned, with a Parental relationship from Report | Assigning or sharing a report cascades to its actions, so a Field Officer sees the actions on their own reports only |
+| 22 Nov 2026 | Action "Done by" uses the built-in Created By; primary column is Subject | No extra User lookup (keeps User out of the solution); Created By is set automatically |
+| 22 Nov 2026 | Sample data kept as CSV files in `docs/sample-data/` | Repeatable: the same made-up data can be loaded into Test later |

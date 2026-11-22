@@ -15,7 +15,7 @@ Read `PROPOSAL.md` first. It is the source of truth for scope, data model and ph
 7. **No real data.** Sample records use made-up names, emails and addresses. Do not use DCCEEW branding or logos.
 8. **Accessibility is part of "done".** Every form and screen is checked for keyboard use, labels, error messages and colour contrast (WCAG 2.2 AA).
 9. **Keep the log.** At the end of each session, update `docs/progress.md` (done, next, open questions) and add any choice we made to `docs/decisions.md` with one line on why.
-10. **Interview practice.** At the end of each phase, ask her 3 short questions about what was built and why, like an interviewer would. Give feedback on the answers.
+10. **Interview practice.** At the end of each phase, ask her 3 short questions about what was built and why, like an interviewer would. Give feedback on the answers. Then add a new section for that phase to `interview-prep.md` in the parent folder (`..\interview-prep.md`, i.e. `C:\Users\nasim\Desktop\projects\Enviro repo\interview-prep.md`). It is personal and stays outside the Git repo. Keep it simple: only each question and its model answer.
 
 ## Start of each session
 
