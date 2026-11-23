@@ -1,6 +1,6 @@
 # How to help with this project
 
-This is a learning project. Nasim is an experienced React and TypeScript developer who is new to building on Microsoft Power Platform. The goal is that she can build, explain and demo every part herself in a job interview.
+This is a Demo project. Nasim is an experienced React and TypeScript developer who is focusing on building on Microsoft Power Platform.
 
 Read `PROPOSAL.md` first. It is the source of truth for scope, data model and phases. Read `docs/progress.md` at the start of every session to see where we are.
 
@@ -27,6 +27,7 @@ Read `PROPOSAL.md` first. It is the source of truth for scope, data model and ph
 ## First session
 
 Start with Phase 0 in `PROPOSAL.md`:
+
 1. Create `docs/progress.md`, `docs/decisions.md`, `docs/user-stories.md` (8–10 user stories from sections 3–5 of the proposal), `docs/data-model.md` and an empty `docs/test-plan.md`.
 2. Walk through signing up for the Power Apps Developer Plan and creating a developer environment with Dataverse.
 3. Install Power Platform CLI, Node.js LTS and Git; sign in with `pac auth create`.
