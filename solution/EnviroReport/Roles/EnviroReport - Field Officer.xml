@@ -5,10 +5,11 @@
   <RolePrivileges>
     <RolePrivilege name="prvActivateSynchronousWorkflow" level="Basic" />
     <RolePrivilege name="prvAppendenv_Action" level="Basic" />
-    <RolePrivilege name="prvAppendenv_Category" level="Global" />
     <RolePrivilege name="prvAppendenv_Report" level="Basic" />
     <RolePrivilege name="prvAppendNewProcess" level="Global" />
     <RolePrivilege name="prvAppendToAsyncOperation" level="Basic" />
+    <RolePrivilege name="prvAppendToenv_Category" level="Global" />
+    <RolePrivilege name="prvAppendToenv_Region" level="Global" />
     <RolePrivilege name="prvAppendToenv_Report" level="Basic" />
     <RolePrivilege name="prvAppendToNewProcess" level="Global" />
     <RolePrivilege name="prvAppendToTranslationProcess" level="Global" />
@@ -48,6 +49,7 @@
     <RolePrivilege name="prvReadEntityMap" level="Global" />
     <RolePrivilege name="prvReadenv_Action" level="Basic" />
     <RolePrivilege name="prvReadenv_Category" level="Global" />
+    <RolePrivilege name="prvReadenv_Region" level="Global" />
     <RolePrivilege name="prvReadenv_Report" level="Basic" />
     <RolePrivilege name="prvReadHierarchyRule" level="Global" />
     <RolePrivilege name="prvReadNewProcess" level="Global" />

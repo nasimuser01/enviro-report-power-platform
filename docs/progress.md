@@ -18,7 +18,7 @@
 - [x] 3. Report table — User/team-owned, Owner = assigned officer
 - [x] 4. Action table and relationships — Report → Action Parental
 - [x] 5. Sample data (made-up) — 6 categories, 4 regions, 10 reports; checkpoint commit `7800d4a`
-- [ ] 6. Security roles (Triage Officer, Field Officer, Manager) and tests
+- [ ] 6. Security roles (Triage Officer, Field Officer, Manager) and tests — roles, 4 test users, Triage team and assignments done; testing SEC-01…SEC-14 in `test-plan.md`
 - [ ] 7. Export, unpack, commit
 
 **Phase 1 done when:** each role sees only what section 5 of the proposal allows.
@@ -45,11 +45,13 @@
 - Checkpoint commit `7800d4a` (verified in XML: 2 org-owned + 2 user-owned tables, Report → Action cascades Assign/Share/Delete)
 
 **Next**
-- Step 6: security roles, then test users and the Triage team
+- Step 6c: run security tests SEC-01…SEC-14 and record results
 
 **Open questions**
 - Only Managers may close reports: security roles can't restrict a status change by itself (Write covers it). Decide in Phase 2 (command bar / business logic) or Phase 3
 
 **Lessons**
+- Owner can't be edited in the data grid; use Assign (e.g. via `main.aspx?pagetype=entitylist&etn=env_report`)
+- A team needs a security role before it can own records
 - `unpack --packagetype Both` needs `X.zip` and `X_managed.zip` side by side
 - Open `.md` files in VS Code, not Word (Word lock files `~$*` are now in `.gitignore`)
