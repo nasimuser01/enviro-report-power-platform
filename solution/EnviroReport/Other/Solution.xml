@@ -82,6 +82,9 @@
       <RootComponent type="1" schemaName="env_category" behavior="0" />
       <RootComponent type="1" schemaName="env_region" behavior="0" />
       <RootComponent type="1" schemaName="env_report" behavior="0" />
+      <RootComponent type="20" id="{6aedc328-d8e6-f111-84e9-00224818b25d}" behavior="0" />
+      <RootComponent type="20" id="{b1e6d557-d7e6-f111-84e9-00224818b25d}" behavior="0" />
+      <RootComponent type="20" id="{e16dbab0-d8e6-f111-84e9-00224818b25d}" behavior="0" />
       <RootComponent type="9" schemaName="env_priority" behavior="0" />
     </RootComponents>
     <MissingDependencies />

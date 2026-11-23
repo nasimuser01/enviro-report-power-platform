@@ -1,7 +1,7 @@
 # Progress
 
 ## Current position
-**Phase 0 – Setup: DONE ✅** (21 Nov 2026). Now: **Phase 1 – Data**, step 5 (sample data)
+**Phase 0 – Setup: DONE ✅** (21 Nov 2026). Now: **Phase 1 – Data**, step 6 (security roles)
 
 ## Phase 0 checklist
 - [x] 1. Create docs files (`progress.md`, `decisions.md`, `user-stories.md`, `data-model.md`, `test-plan.md`)
@@ -17,7 +17,7 @@
 - [x] 2. Global choice `env_priority`; tables Category and Region
 - [x] 3. Report table — User/team-owned, Owner = assigned officer
 - [x] 4. Action table and relationships — Report → Action Parental
-- [ ] 5. Sample data (made-up)
+- [x] 5. Sample data (made-up) — 6 categories, 4 regions, 10 reports; checkpoint commit `7800d4a`
 - [ ] 6. Security roles (Triage Officer, Field Officer, Manager) and tests
 - [ ] 7. Export, unpack, commit
 
@@ -39,8 +39,16 @@
 - Phase 1: tables, columns, relationships, sample data, security roles
 - Push the repo to GitHub (if not done)
 
+### Session 2 – 22–23 Nov 2026
+**Done**
+- Phase 1 steps 1–5: decisions, global choice, 4 tables, Parental Report → Action, sample data
+- Checkpoint commit `7800d4a` (verified in XML: 2 org-owned + 2 user-owned tables, Report → Action cascades Assign/Share/Delete)
+
+**Next**
+- Step 6: security roles, then test users and the Triage team
+
 **Open questions**
-- None
+- Only Managers may close reports: security roles can't restrict a status change by itself (Write covers it). Decide in Phase 2 (command bar / business logic) or Phase 3
 
 **Lessons**
 - `unpack --packagetype Both` needs `X.zip` and `X_managed.zip` side by side
