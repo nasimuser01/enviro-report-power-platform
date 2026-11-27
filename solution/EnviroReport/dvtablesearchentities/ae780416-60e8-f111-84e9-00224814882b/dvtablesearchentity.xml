@@ -1,0 +1,9 @@
+<dvtablesearchentity dvtablesearchentityid="ae780416-60e8-f111-84e9-00224814882b">
+  <dvtablesearch>
+    <dvtablesearchid>ab780416-60e8-f111-84e9-00224814882b</dvtablesearchid>
+  </dvtablesearch>
+  <entitylogicalname>env_region</entitylogicalname>
+  <iscustomizable>1</iscustomizable>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</dvtablesearchentity>

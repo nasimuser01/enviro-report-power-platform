@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{1373fa34-b1e7-f111-84e9-00224818b25d}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="env_title" select="1" icon="1" preview="1">
+        <row name="result" id="env_reportid">
+          <cell name="env_reference" width="61" />
+          <cell name="env_title" width="156" />
+          <cell name="env_category" width="100" />
+          <cell name="env_region" width="100" />
+          <cell name="env_priority" width="88" />
+          <cell name="createdon" width="105" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="env_report">&lt;attribute name="env_title" /&gt;&lt;attribute name="env_description" /&gt;&lt;attribute name="env_reportername" /&gt;&lt;attribute name="env_duedate" /&gt;&lt;attribute name="env_priority" /&gt;<attribute name="env_title" /><attribute name="env_priority" /><attribute name="env_reportid" /><attribute name="env_reference" /><attribute name="env_category" /><attribute name="env_region" /><attribute name="createdon" /><order attribute="createdon" descending="false" /></entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="New reports" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

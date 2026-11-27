@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{0d139d5e-cae7-f111-84e9-00224818b25d}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{986e58b2-6012-4219-b6e3-bf988aab59fa}" showlabel="false" name="New Tab" labelid="{1db3de77-79ce-4bf6-80fb-599fc287b767}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="34%">
+              <sections>
+                <section showlabel="true" columns="1" showbar="false" IsUserDefined="false" labelwidth="130" id="{85072e5b-39b0-4269-a2eb-606683da35eb}" name="tab_1_column_1_section_1" labelid="{43c305cf-76b8-416b-a13a-ac4548084f35}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{eaa617de-5bc2-415e-94cc-8f422a130ab0}" locklevel="0" colspan="1" rowspan="1" labelid="{bf6a5eab-b3c2-4918-8fd3-a1926c8adda4}">
+                        <labels>
+                          <label description="Subject" languagecode="1033" />
+                        </labels>
+                        <control id="env_subject" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_subject" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{34b0bcd5-a4b9-4345-a25d-7ed234f92798}" locklevel="0" colspan="1" rowspan="1" labelid="{c9d65c1e-4729-46ed-ac21-bc3758f485f9}">
+                        <labels>
+                          <label description="Report" languagecode="1033" />
+                        </labels>
+                        <control id="env_report" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="env_report" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e3c636fa-3d0a-4a28-991f-da65c7055404}" colspan="1" rowspan="1" labelid="{007957c7-5195-447c-a1b2-7cfe0079ddaa}">
+                        <labels>
+                          <label description="Action type" languagecode="1033" />
+                        </labels>
+                        <control id="env_actiontype" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_actiontype" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5ae93f58-f01f-4a7d-b6e6-515944b79d59}" labelid="{127c8723-b2fd-4667-b06c-3a314b33bd93}">
+                        <labels>
+                          <label description="Action date" languagecode="1033" />
+                        </labels>
+                        <control id="env_actiondate" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_actiondate" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c7d3fd0e-b380-4a4c-bc68-2aaf89b347f7}" labelid="{76266705-7aa6-4b39-a776-ecc43911188c}">
+                        <labels>
+                          <label description="Notes" languagecode="1033" />
+                        </labels>
+                        <control id="env_notes" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_notes" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="{84cda470-c1ad-48eb-a79f-2bd1cf860a4c}" name="tab_1_column_2_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{984e0442-ddcd-40d3-93d1-c868cb54c7f3}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0961e15a-f70a-4898-b68c-5faf8c4c7af1}" labelid="{58029fbc-9eba-47ad-898c-3151e8fd3768}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="{5f9306ec-5c4a-4ac2-a16c-2e2f8f0406c4}" name="tab_1_column_3_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{4dbbe844-f523-419f-8bbc-a441aee5cb9e}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{16a70edb-9438-43dc-8a8d-a153d0773c43}" labelid="{ef03ed7c-e463-4118-9c97-ed70eafe6200}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create Form" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

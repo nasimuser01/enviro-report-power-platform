@@ -10,7 +10,14 @@
     <layoutxml>
       <grid name="resultset" jump="env_title" select="1" icon="1" preview="1">
         <row name="result" id="env_reportid">
-          <cell name="env_title" width="300" />
+          <cell name="env_reference" width="100" />
+          <cell name="env_title" width="163" />
+          <cell name="env_category" width="100" />
+          <cell name="env_region" width="100" />
+          <cell name="env_priority" width="56" />
+          <cell name="statuscode" width="60" />
+          <cell name="ownerid" width="79" />
+          <cell name="env_duedate" width="80" />
           <cell name="createdon" width="125" />
         </row>
       </grid>
@@ -22,10 +29,17 @@
           <attribute name="env_reportid" />
           <attribute name="env_title" />
           <attribute name="createdon" />
-          <order attribute="env_title" descending="false" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="env_reference" />
+          <attribute name="env_category" />
+          <attribute name="env_region" />
+          <attribute name="env_priority" />
+          <attribute name="statuscode" />
+          <attribute name="ownerid" />
+          <attribute name="env_duedate" />
+          <order attribute="createdon" descending="true" />
         </entity>
       </fetch>
     </fetchxml>

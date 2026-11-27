@@ -17,11 +17,26 @@ Setup: Jordan owns 3 reports, Sam owns 2, the Triage team owns 5.
 | SEC-04 | US-07 | Field Officer (Jordan) | Create an Action linked to own report | Action is saved and linked | ✅ Pass | 23 Nov 2026 |
 | SEC-05 | US-06 | Field Officer (Jordan) | Select own report and look for Assign / Delete | Assign and Delete are not available (or fail) | ✅ Pass | 23 Nov 2026 |
 | SEC-06 | US-06 | Field Officer (Jordan) | Try to create a new Category | Not allowed | ✅ Pass | 23 Nov 2026 |
-| SEC-07 | US-05 | Triage Officer | Open the Reports list | All 10 reports are shown | | |
-| SEC-08 | US-05 | Triage Officer | Assign a Triage-team report to Sam | Assign succeeds; Sam now sees 3 reports | | |
-| SEC-09 | US-05 | Triage Officer | Try to edit a Category | Not allowed (read only) | | |
-| SEC-10 | US-08, US-10 | Manager | Open the Reports list | All reports are shown | | |
-| SEC-11 | US-10 | Manager | Reassign a report from Jordan to Sam | Assign succeeds | | |
-| SEC-12 | US-10 | Manager | Create a new Category "Test category" | Saves successfully | | |
-| SEC-13 | – | Triage Officer, Field Officer, Manager | Try to delete a report | Not allowed for any staff role | | |
-| SEC-14 | US-07 | Triage Officer → Field Officer | Triage Officer adds an Action to a Triage-team report, then assigns the report to Jordan. Jordan opens it | Jordan sees the report and its Action (Parental cascade) | | |
+| SEC-07 | US-05 | Triage Officer | Open the Reports list | All 10 reports are shown | ✅ Pass | 23 Nov 2026 |
+| SEC-08 | US-05 | Triage Officer | Assign a Triage-team report to Sam | Assign succeeds; Sam now sees 3 reports | ✅ Pass | 23 Nov 2026 |
+| SEC-09 | US-05 | Triage Officer | Try to edit a Category | Not allowed (read only) | ✅ Pass | 23 Nov 2026 |
+| SEC-10 | US-08, US-10 | Manager | Open the Reports list | All reports are shown | ✅ Pass | 23 Nov 2026 |
+| SEC-11 | US-10 | Manager | Reassign a report from Jordan to Sam | Assign succeeds | ✅ Pass | 23 Nov 2026 |
+| SEC-12 | US-10 | Manager | Create a new Category "Test category" | Saves successfully | ✅ Pass | 23 Nov 2026 |
+| SEC-13 | – | Triage Officer, Field Officer, Manager | Try to delete a report | Not allowed for any staff role | ✅ Pass | 23 Nov 2026 |
+| SEC-14 | US-07 | Triage Officer → Field Officer | Triage Officer adds an Action to a Triage-team report, then assigns the report to Jordan. Jordan opens it | Jordan sees the report and its Action (Parental cascade) | ✅ Pass | 23 Nov 2026 |
+
+## Phase 2 – Staff app
+
+| ID | Story | Role (user) | Steps | Expected result | Result | Date |
+|---|---|---|---|---|---|---|
+| BR-01 | US-04 | Admin (data grid, no form) | Enter Latitude only in the table data grid and save | Save blocked by the server: error on Longitude | ✅ Pass – "1 row is not saved" in the grid, so the rule runs on the server | 25 Nov 2026 |
+| BR-02 | US-05 | Admin (data grid, no form) | On a report with no Priority, set a Region and save | Save blocked by the server: "Please select a priority when a region is assigned." | | |
+| BR-03 | US-02 | Field Officer (Jordan) | Open a report with a reporter email | Reporter name and email are locked | ✅ Pass | 24 Nov 2026 |
+| DB-01 | US-09 | Manager | Open Reports overview in the app | 3 charts count all open reports (11) by age, category and region; Escalated list shows (empty until Phase 3) | ✅ Pass | 25 Nov 2026 |
+| DB-02 | US-09 | Field Officer (Jordan) | Open Reports overview in the app | Charts count only Jordan's reports | | |
+| CL-01 | US-10 | Manager | Open an open report (form) | "Close report" shows; built-in Deactivate is hidden | ✅ Pass | 27 Nov 2026 |
+| CL-02 | US-07 | Field Officer (Jordan) | Open own report (form) and the Reports list (grid) | No "Close report" and no Deactivate, in the form or the grid | Grid ✅ (no Deactivate, Close report or Assign); form to check | 27 Nov 2026 |
+| CL-03 | US-05 | Triage Officer | Open a report; set Status Reason to Resolved | Can resolve; no "Close report" and no Deactivate | | |
+| CL-04 | US-10 | Manager | On a Resolved report, select Close report and confirm | Report moves to Closed reports and becomes read-only | | |
+| E2E-01 | US-05, US-07, US-10 | Triage → Field Officer → Manager | Triage sets Priority and assigns to Jordan; Jordan adds an Action and sets Resolved; Manager closes | Report goes New → Triaged/Assigned → In Progress → Resolved → Closed, each step by the right role | | |

@@ -9,8 +9,32 @@
   <EntityRelationships />
   <OrganizationSettings />
   <optionsets />
+  <Dashboards />
   <CustomControls />
+  <AppModuleSiteMaps />
+  <AppModules />
   <EntityDataProviders />
+  <CanvasApps />
+  <appaction_appactionrule_classicrulesset>
+    <appaction_appactionrule_classicrules appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityHasStatecode!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsActive!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsNotActivity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+  </appaction_appactionrule_classicrulesset>
   <Languages>
     <Language>1033</Language>
   </Languages>

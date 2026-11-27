@@ -1,0 +1,11 @@
+<dvtablesearch dvtablesearchid="ab780416-60e8-f111-84e9-00224814882b">
+  <appmoduleuniquename>env_EnviroReportStaffTriageandcasemanage</appmoduleuniquename>
+  <iscustomizable>1</iscustomizable>
+  <m365appmoduleid>
+    <uniquename>env_EnviroReportStaffTriageandcasemanage</uniquename>
+  </m365appmoduleid>
+  <name>M365_Primary_model_env_EnviroReportStaffTriageandcasemanage</name>
+  <searchtype>0</searchtype>
+  <statecode>1</statecode>
+  <statuscode>2</statuscode>
+</dvtablesearch>

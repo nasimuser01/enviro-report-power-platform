@@ -1,0 +1,43 @@
+<appaction uniquename="env__Closereport!45d4dd6404b44b07b1d23071453475ab!env_EnviroReportStaffTriageandcasemanage!env_report!0">
+  <appmoduleid>
+    <uniquename>env_EnviroReportStaffTriageandcasemanage</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Close report">
+    <label description="Close report" languagecode="1033" />
+  </buttonlabeltext>
+  <buttontooltipdescription default="close a resolved report">
+    <label description="close a resolved report" languagecode="1033" />
+  </buttontooltipdescription>
+  <buttontooltiptitle default="Managers only: ">
+    <label description="Managers only: " languagecode="1033" />
+  </buttontooltiptitle>
+  <context>1</context>
+  <contextentity>
+    <logicalname>env_report</logicalname>
+  </contextentity>
+  <contextvalue>env_report</contextvalue>
+  <fonticon>Lock</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>Closereport!45d4dd6404b44b07b1d23071453475ab</name>
+  <onclickeventformulacomponentlibraryid>
+    <name>env_enviroreportstafftriageandcasemanagedefaultcommandlibrary_b8e56</name>
+  </onclickeventformulacomponentlibraryid>
+  <onclickeventformulacomponentname>6bf0b69c04a44d13bc581feaab431c89</onclickeventformulacomponentname>
+  <onclickeventformulafunctionname>OnSelect</onclickeventformulafunctionname>
+  <onclickeventtype>1</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100015.0000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilityformulacomponentlibraryid>
+    <name>env_enviroreportstafftriageandcasemanagedefaultcommandlibrary_b8e56</name>
+  </visibilityformulacomponentlibraryid>
+  <visibilityformulacomponentname>6bf0b69c04a44d13bc581feaab431c89</visibilityformulacomponentname>
+  <visibilityformulafunctionname>Visible</visibilityformulafunctionname>
+  <visibilitytype>1</visibilitytype>
+</appaction>

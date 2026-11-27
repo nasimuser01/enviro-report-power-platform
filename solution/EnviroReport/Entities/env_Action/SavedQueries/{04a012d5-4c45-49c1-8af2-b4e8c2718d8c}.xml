@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="resultset" jump="env_subject" select="1" icon="1" preview="1">
         <row name="result" id="env_actionid">
-          <cell name="env_subject" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="env_subject" width="118" />
+          <cell name="env_actiontype" width="106" />
+          <cell name="env_actiondate" width="105" />
+          <cell name="env_report" width="100" />
+          <cell name="createdby" width="104" />
         </row>
       </grid>
     </layoutxml>
@@ -21,11 +24,14 @@
         <entity name="env_action">
           <attribute name="env_actionid" />
           <attribute name="env_subject" />
-          <attribute name="createdon" />
-          <order attribute="env_subject" descending="false" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="env_actiontype" />
+          <attribute name="env_actiondate" />
+          <attribute name="env_report" />
+          <attribute name="createdby" />
+          <order attribute="env_actiondate" descending="true" />
         </entity>
       </fetch>
     </fetchxml>

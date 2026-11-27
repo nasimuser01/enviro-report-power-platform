@@ -125,7 +125,7 @@ Reads and writes Dataverse through the Power Apps client library for code apps.
 |---|---|---|
 | 0. Setup | Developer environment, publisher, solution, GitHub repo, PAC CLI | Empty solution exports and unpacks into the repo |
 | 1. Data | Tables, columns, relationships, sample data, security roles | Each role sees only what the table in section 5 allows |
-| 2. Staff app | Model-driven app: forms, views, business rules, dashboard | A triage officer can take a report from New to Closed |
+| 2. Staff app | Model-driven app: forms, views, business rules, dashboard | A report goes from New to Resolved by staff, and only a Manager can close it |
 | 3. Automation | Flows F1–F4, environment variables, connection references | All 4 flows pass their test cases |
 | 4. Public form | Power Pages site, multi-step form, table permissions, confirmation page | Anonymous user can lodge a report with photos; accessibility check passes |
 | 5. Pro-code | Azure Function, custom connector, code app | Officer can work a case end to end in the code app |

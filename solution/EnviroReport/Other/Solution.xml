@@ -85,8 +85,64 @@
       <RootComponent type="20" id="{6aedc328-d8e6-f111-84e9-00224818b25d}" behavior="0" />
       <RootComponent type="20" id="{b1e6d557-d7e6-f111-84e9-00224818b25d}" behavior="0" />
       <RootComponent type="20" id="{e16dbab0-d8e6-f111-84e9-00224818b25d}" behavior="0" />
+      <RootComponent type="29" id="{2e12573d-e2e7-f111-84e9-00224818b25d}" behavior="0" />
+      <RootComponent type="29" id="{c53670e3-e0e7-f111-84e9-00224818b25d}" behavior="0" />
+      <RootComponent type="29" id="{f78d0b63-e1e7-f111-84e9-00224818b25d}" behavior="0" />
+      <RootComponent type="300" schemaName="env_enviroreportstafftriageandcasemanagedefaultcommandlibrary_b8e56" behavior="0" />
+      <RootComponent type="60" id="{c28335d3-7de8-f111-84e9-00224818b25d}" behavior="0" />
+      <RootComponent type="62" schemaName="env_EnviroReportStaffTriageandcasemanage" behavior="0" />
+      <RootComponent type="80" schemaName="env_EnviroReportStaffTriageandcasemanage" behavior="0" />
       <RootComponent type="9" schemaName="env_priority" behavior="0" />
     </RootComponents>
-    <MissingDependencies />
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
+          <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
+        </Required>
+        <Dependent type="80" schemaName="env_EnviroReportStaffTriageandcasemanage" displayName="EnviroReport Staff" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.CanWritePrimary!0" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.CanWritePrimary!0">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=env__Mscrm.Form.%7B!EntityLogicalName%7D.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0,appactionruleid.uniquename=msdyn_Mscrm.CanWritePrimary!0" id.appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" id.appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!0" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.CanWritePrimary!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.CanWritePrimary!1">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=env__Mscrm.Form.%7B!EntityLogicalName%7D.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0,appactionruleid.uniquename=msdyn_Mscrm.CanWritePrimary!1" id.appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" id.appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!1" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.OutlookRenderTypeWeb!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=env__Mscrm.Form.%7B!EntityLogicalName%7D.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0,appactionruleid.uniquename=msdyn_Mscrm.OutlookRenderTypeWeb!1" id.appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" id.appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.PrimaryEntityHasStatecode!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.PrimaryEntityHasStatecode!1">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=env__Mscrm.Form.%7B!EntityLogicalName%7D.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0,appactionruleid.uniquename=msdyn_Mscrm.PrimaryEntityHasStatecode!1" id.appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" id.appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityHasStatecode!1" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.PrimaryIsActive!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.PrimaryIsActive!1">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=env__Mscrm.Form.%7B!EntityLogicalName%7D.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0,appactionruleid.uniquename=msdyn_Mscrm.PrimaryIsActive!1" id.appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" id.appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsActive!1" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.PrimaryIsNotActivity!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.PrimaryIsNotActivity!1">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=env__Mscrm.Form.%7B!EntityLogicalName%7D.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0,appactionruleid.uniquename=msdyn_Mscrm.PrimaryIsNotActivity!1" id.appactionid.uniquename="env__Mscrm.Form.{!EntityLogicalName}.Deactivate!env_EnviroReportStaffTriageandcasemanage!env_report!0" id.appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsNotActivity!1" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">
+          <package appName="PowerAppsAppFramework Package" version="1.0.0.30">PowerAppsAppFramework_Anchor (1.0.0.30)</package>
+        </Required>
+        <Dependent type="AppSetting" displayName="parentappmoduleid.uniquename=env_EnviroReportStaffTriageandcasemanage,settingdefinitionid.uniquename=AppChannel" id.parentappmoduleid.uniquename="env_EnviroReportStaffTriageandcasemanage" id.settingdefinitionid.uniquename="AppChannel" />
+      </MissingDependency>
+    </MissingDependencies>
   </SolutionManifest>
 </ImportExportXml>
