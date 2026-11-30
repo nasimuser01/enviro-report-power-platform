@@ -1,0 +1,233 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "env_sharedcommondataserviceforapps_3d2d3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Hour",
+            "interval": 1,
+            "startTime": "2026-11-29T23:00:00Z"
+          },
+          "metadata": {
+            "operationMetadataId": "7e0a3b9f-e797-46df-a200-2548c342dcde"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Try": {
+          "actions": {
+            "Overdue_reports": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "3763e660-fe27-4ac4-8e9f-bd4ccd555a88"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "env_reports",
+                  "$select": "env_reportid,env_reference,env_title,_env_region_value",
+                  "$filter": "statecode eq 0 and env_escalated eq false and env_duedate lt @{utcNow()}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each": {
+              "foreach": "@outputs('Overdue_reports')?['body/value']",
+              "actions": {
+                "Has_region": {
+                  "actions": {
+                    "Get_region": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "43299c98-09ca-456b-8c83-a07ca3739c9f"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "env_regions",
+                          "recordId": "@items('Apply_to_each')?['_env_region_value']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Has_manager": {
+                      "actions": {
+                        "Get_manager": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "01288734-7eae-43f4-802e-42a7d1e5a93c"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "GetItem",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "systemusers",
+                              "recordId": "@outputs('Get_region')?['body/_env_manager_value']"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "Mock_email_to_manager": {
+                          "runAfter": {
+                            "Get_manager": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "9facd9e6-19aa-42ca-9ee6-1ca67c17d569"
+                          },
+                          "type": "Compose",
+                          "inputs": "@concat('To: ', outputs('Get_manager')?['body/internalemailaddress'], ' | Subject: Escalated: ', items('Apply_to_each')?['env_reference'], ' is overdue | Body: Report ', items('Apply_to_each')?['env_reference'], ' - ', items('Apply_to_each')?['env_title'], ' has passed its due date and has been escalated to you.')"
+                        }
+                      },
+                      "runAfter": {
+                        "Get_region": [
+                          "Succeeded"
+                        ]
+                      },
+                      "expression": {
+                        "equals": [
+                          "@empty(outputs('Get_region')?['body/_env_manager_value'])",
+                          "@false"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "a21d6124-9555-4f42-b77c-9910367113b8"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "expression": {
+                    "equals": [
+                      "@empty(items('Apply_to_each')?['_env_region_value'])",
+                      "@false"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "bbb6f86b-2d80-4b20-a23b-3019f3f64e4e"
+                  },
+                  "type": "If"
+                },
+                "Update_a_row": {
+                  "runAfter": {
+                    "Has_region": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "9243fbba-b01d-45be-8b32-908a75286f4e"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "env_reports",
+                      "recordId": "@items('Apply_to_each')?['env_reportid']",
+                      "item/env_escalated": true
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Overdue_reports": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "05063f0f-4708-4c3a-8394-bb41e1e9b3a1"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "9cb5c53c-cd7d-4155-9683-578e52e4641a"
+          },
+          "type": "Scope"
+        },
+        "Catch": {
+          "actions": {
+            "Mock_failure_email": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "22c325fa-136d-43cb-8a13-de4dfb5794da"
+              },
+              "type": "Compose",
+              "inputs": "To: me | Subject: F4 failed"
+            },
+            "Terminate": {
+              "runAfter": {
+                "Mock_failure_email": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3e863726-1900-4bbb-bd61-640607cb164a"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed"
+              }
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5215e67e-f372-4c1c-b2c3-dbedab4b5b0c"
+          },
+          "type": "Scope"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

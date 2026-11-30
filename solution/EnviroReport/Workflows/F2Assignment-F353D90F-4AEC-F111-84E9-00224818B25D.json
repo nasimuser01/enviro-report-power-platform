@@ -1,0 +1,214 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "env_sharedcommondataserviceforapps_3d2d3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sendmail": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "env_sharedsendmail_9ec23"
+        },
+        "api": {
+          "name": "shared_sendmail"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Staff app URL (env_StaffappURL)": {
+          "defaultValue": "https://org0a8e22ad.crm6.dynamics.com/main.aspx?appid=edbfbaa5-5de8-f111-84e9-00224818b25d",
+          "type": "String",
+          "metadata": {
+            "schemaName": "env_StaffappURL"
+          }
+        }
+      },
+      "staticResults": {
+        "Send_an_email_notification_(V3)0": {
+          "status": "Succeeded",
+          "outputs": {
+            "statusCode": "OK",
+            "headers": {}
+          }
+        },
+        "Send_failure_email1": {
+          "status": "Succeeded",
+          "outputs": {
+            "statusCode": "OK",
+            "headers": {}
+          }
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "98870410-276a-453f-9966-902f82a5fd67"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "env_report",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "ownerid"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "actions": {
+            "Condition": {
+              "actions": {
+                "Get_Owner": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "4bbbaf0d-5346-489d-88ca-a5dc58ad7570"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "systemusers",
+                      "recordId": "@triggerOutputs()?['body/_ownerid_value']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Send_an_email_notification_(V3)": {
+                  "runAfter": {
+                    "Get_Owner": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "31a5f399-2702-4d34-bf4e-884a41768720"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sendmail",
+                      "operationId": "SendEmailV3",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                    },
+                    "parameters": {
+                      "request/to": "@{outputs('Get_Owner')?['body/internalemailaddress']}",
+                      "request/subject": "Report @{triggerOutputs()?['body/env_reference']} has been assigned to you",
+                      "request/text": "<p>Hi @{outputs('Get_owner')?['body/fullname']},<br>\nReport @{triggerOutputs()?['body/env_reference']} – @{triggerOutputs()?['body/env_title']} is now yours.<br>\nOpen it: @{parameters('Staff app URL (env_StaffappURL)')}&amp;pagetype=entityrecord&amp;etn=env_report&amp;id=@{triggerOutputs()?['body/env_reportid']}</p>"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runtimeConfiguration": {
+                    "staticResult": {
+                      "staticResultOptions": "Enabled",
+                      "name": "Send_an_email_notification_(V3)0"
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/_ownerid_type']",
+                  "systemusers"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6bf93276-aa96-493d-8850-810b088cc08b"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a93dec5a-6b74-4b4e-bc6a-53105cdc441c"
+          },
+          "type": "Scope"
+        },
+        "Catch": {
+          "actions": {
+            "Send_failure_email": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "17c9d2f8-701a-44d0-9eb7-c8bdb75af586"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sendmail",
+                  "operationId": "SendEmailV3",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                },
+                "parameters": {
+                  "request/to": "NasimJani@Adelies341.onmicrosoft.com",
+                  "request/subject": "F2 failed",
+                  "request/text": "<p>Report @{triggerOutputs()?['body/env_reference']} - check the run history.</p>"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "staticResult": {
+                  "staticResultOptions": "Enabled",
+                  "name": "Send_failure_email1"
+                }
+              }
+            },
+            "Terminate": {
+              "runAfter": {
+                "Send_failure_email": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a2d9fc68-b668-4b8e-81ee-3b1472c0c5dc"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed"
+              }
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "92751382-abfb-4765-9219-678c69590fe0"
+          },
+          "type": "Scope"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

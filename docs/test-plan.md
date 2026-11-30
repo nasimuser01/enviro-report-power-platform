@@ -36,7 +36,16 @@ Setup: Jordan owns 3 reports, Sam owns 2, the Triage team owns 5.
 | DB-01 | US-09 | Manager | Open Reports overview in the app | 3 charts count all open reports (11) by age, category and region; Escalated list shows (empty until Phase 3) | ✅ Pass | 25 Nov 2026 |
 | DB-02 | US-09 | Field Officer (Jordan) | Open Reports overview in the app | Charts count only Jordan's reports | | |
 | CL-01 | US-10 | Manager | Open an open report (form) | "Close report" shows; built-in Deactivate is hidden | ✅ Pass | 27 Nov 2026 |
-| CL-02 | US-07 | Field Officer (Jordan) | Open own report (form) and the Reports list (grid) | No "Close report" and no Deactivate, in the form or the grid | Grid ✅ (no Deactivate, Close report or Assign); form to check | 27 Nov 2026 |
-| CL-03 | US-05 | Triage Officer | Open a report; set Status Reason to Resolved | Can resolve; no "Close report" and no Deactivate | | |
-| CL-04 | US-10 | Manager | On a Resolved report, select Close report and confirm | Report moves to Closed reports and becomes read-only | | |
-| E2E-01 | US-05, US-07, US-10 | Triage → Field Officer → Manager | Triage sets Priority and assigns to Jordan; Jordan adds an Action and sets Resolved; Manager closes | Report goes New → Triaged/Assigned → In Progress → Resolved → Closed, each step by the right role | | |
+| CL-02 | US-07 | Field Officer (Jordan) | Open own report (form) and the Reports list (grid) | No "Close report" and no Deactivate, in the form or the grid | ✅ Pass (grid and form) | 27 Nov 2026 |
+| CL-03 | US-05 | Triage Officer | Open a report; set Status Reason to Resolved | Can resolve; no "Close report" and no Deactivate | ✅ Pass | 27 Nov 2026 |
+| CL-04 | US-10 | Manager | On a Resolved report, select Close report and confirm | Report moves to Closed reports and becomes read-only | ✅ Pass | 27 Nov 2026 |
+| E2E-01 | US-05, US-07, US-10 | Triage → Field Officer → Manager | Triage sets Priority and assigns to Jordan; Jordan adds an Action and sets Resolved; Manager closes | Report goes New → Triaged/Assigned → In Progress → Resolved → Closed, each step by the right role | ✅ Pass | 27 Nov 2026 |
+
+## Phase 3 – Automation
+
+| ID | Story | Role (user) | Steps | Expected result | Result | Date |
+|---|---|---|---|---|---|---|
+| FL-01 | US-01, US-02, US-04 | Triage Officer | Create a report: Category Air pollution, Postcode 2153, reporter email, no Priority | F1 sets Region (Sydney Metro), Priority (Category default: Medium), Due date (+ target hours) in one update; reporter gets the reference by email | ✅ Pass (email mocked) – ER-000014: Sydney Metro, Medium, due 1 Dec 8:57 PM; email step uses a static result until a mailbox is ready | 30 Nov 2026 |
+| FL-02 | US-05 | Triage Officer → Field Officer | Assign a report to Jordan | F2 emails Jordan with a link to the record (check run history: To = Jordan) | | |
+| FL-03 | US-03 | Field Officer | Change Status Reason of a report that has a reporter email | F3 emails the reporter the new status; no email when there is no reporter email | | |
+| FL-04 | US-08 | Manager | Set a report's Due date in the past, run F4 | Escalated = Yes; region manager emailed; report shows in Escalated reports | ✅ Pass – ER-000014 (due 29/11) escalated; mocked email To manager@…; run 2 looped 0 times (no double escalation) | 30 Nov 2026 |

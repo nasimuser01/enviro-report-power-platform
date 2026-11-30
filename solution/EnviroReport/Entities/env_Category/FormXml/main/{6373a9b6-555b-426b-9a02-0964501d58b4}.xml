@@ -5,9 +5,9 @@
     <IntroducedVersion>1.0</IntroducedVersion>
     <FormPresentation>1</FormPresentation>
     <FormActivationState>1</FormActivationState>
-    <form>
+    <form headerdensity="HighWithControls">
       <tabs>
-        <tab verticallayout="true" id="{A04A399A-4549-46B0-8B4F-7083EC344D88}" IsUserDefined="1">
+        <tab verticallayout="true" id="{A04A399A-4549-46B0-8B4F-7083EC344D88}" IsUserDefined="1" name="tab_general">
           <labels>
             <label description="General" languagecode="1033" />
           </labels>
@@ -27,7 +27,39 @@
                         <control id="env_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="env_Name" />
                       </cell>
                     </row>
-                    <row></row>
+                    <row />
+                  </rows>
+                </section>
+                <section name="null_section_3" id="a388efa8-8616-4761-8bf1-df0913ef7e85" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{38122060-7b47-4b0c-8058-c87154945842}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="env_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1e16a563-0820-4b8c-a161-2f2365b24b9f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Default priority" languagecode="1033" />
+                        </labels>
+                        <control id="env_defaultpriority" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="env_defaultpriority" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ce34e077-05e4-4219-b2ad-d3f03f206048}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Target hours" languagecode="1033" />
+                        </labels>
+                        <control id="env_targethours" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="env_targethours" disabled="false" />
+                      </cell>
+                    </row>
                   </rows>
                 </section>
               </sections>
@@ -35,6 +67,51 @@
           </columns>
         </tab>
       </tabs>
+      <header id="{b7d363ac-67ed-42fb-aa21-aa3316ef724f}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{36c1371b-0028-4647-8963-89d52800de04}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{afa04a9a-cf5c-449c-a7ba-abe1402a941b}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{5ed76c0c-6be7-4d4c-9cec-670df3efb46d}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{08a21b1a-bcf7-43b0-95b6-96310b2669a0}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{cf02c94a-2090-4a18-b53e-20c8b8f48212}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{1a133c7e-5c41-4585-a6fa-5866c2d3d4c2}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{a3046a62-6036-40c3-89f6-f310523cbd15}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

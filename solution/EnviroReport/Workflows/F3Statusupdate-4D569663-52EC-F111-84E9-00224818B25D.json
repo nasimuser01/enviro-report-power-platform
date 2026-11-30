@@ -1,0 +1,185 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sendmail": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "env_sharedsendmail_9ec23"
+        },
+        "api": {
+          "name": "shared_sendmail"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "env_sharedcommondataserviceforapps_3d2d3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "staticResults": {
+        "Send_failure_email0": {
+          "status": "Succeeded",
+          "outputs": {
+            "statusCode": "OK",
+            "headers": {}
+          }
+        },
+        "Send_an_email_notification_(V3)1": {
+          "status": "Succeeded",
+          "outputs": {
+            "statusCode": "OK",
+            "headers": {}
+          }
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "01fa7257-f5ab-41c1-b9e5-de3eccaf5539"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "env_report",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statuscode"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "actions": {
+            "Condition": {
+              "actions": {
+                "Send_an_email_notification_(V3)": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "7dcd0d2a-2037-4a3e-805b-afbb13082542"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sendmail",
+                      "operationId": "SendEmailV3",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                    },
+                    "parameters": {
+                      "request/to": "@{triggerOutputs()?['body/env_reporteremail']}",
+                      "request/subject": "Update on your report @{triggerOutputs()?['body/env_reference']}",
+                      "request/text": "<p>The status of your report \"@{triggerOutputs()?['body/env_title']}\" is now: @{triggerOutputs()?['body/_statuscode_label']}.<br>\nThank you for helping protect the environment.</p>"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runtimeConfiguration": {
+                    "staticResult": {
+                      "staticResultOptions": "Enabled",
+                      "name": "Send_an_email_notification_(V3)1"
+                    }
+                  }
+                }
+              },
+              "runAfter": {},
+              "expression": {
+                "equals": [
+                  "@empty(trim(coalesce(triggerOutputs()?['body/env_reporteremail'], '')))",
+                  "@false"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a7132b38-5753-42da-a683-57066da84194"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "4aef840b-6913-4080-a01c-be13ddb902ca"
+          },
+          "type": "Scope",
+          "description": "aTry"
+        },
+        "Catch": {
+          "actions": {
+            "Send_failure_email": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "39fdd3c6-e5d2-4eac-82ed-e6ccaa049f6a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sendmail",
+                  "operationId": "SendEmailV3",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                },
+                "parameters": {
+                  "request/to": "NasimJani@Adelies341.onmicrosoft.com",
+                  "request/subject": "F3 failed",
+                  "request/text": "<p>Report @{triggerOutputs()?['body/env_reference']} - check the run history.</p>"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "staticResult": {
+                  "staticResultOptions": "Enabled",
+                  "name": "Send_failure_email0"
+                }
+              }
+            },
+            "Terminate": {
+              "runAfter": {
+                "Send_failure_email": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "60fa6e0b-0799-4fb5-b8df-54054fa7ed63"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed"
+              }
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b02eedca-649f-47ff-8734-559407bd3d56"
+          },
+          "type": "Scope"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

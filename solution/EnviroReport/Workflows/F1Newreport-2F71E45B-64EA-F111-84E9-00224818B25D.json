@@ -1,0 +1,318 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "env_sharedcommondataserviceforapps_3d2d3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sendmail": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "env_sharedsendmail_9ec23"
+        },
+        "api": {
+          "name": "shared_sendmail"
+        }
+      },
+      "shared_sendmail_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "env_sharedsendmail_cf988"
+        },
+        "api": {
+          "name": "shared_sendmail"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "staticResults": {
+        "Send_an_email_notification_(V3)_20": {
+          "status": "Succeeded",
+          "outputs": {
+            "statusCode": "OK",
+            "headers": {}
+          }
+        },
+        "Send_an_email_notification_(V3)1": {
+          "status": "Succeeded",
+          "outputs": {
+            "statusCode": "OK",
+            "headers": {}
+          }
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "49951a01-1101-426e-88a3-a0373a33b65b"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "env_report",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "actions": {
+            "Get_category": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "c42d19ec-f61d-4fc3-96da-c5f3af55ebb6"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "env_categories",
+                  "recordId": "@triggerOutputs()?['body/_env_category_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "List_regions": {
+              "runAfter": {
+                "Get_category": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "cb92b4f4-e9c9-4b96-a1a1-acc815869c6a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "env_regions"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Find_region": {
+              "runAfter": {
+                "List_regions": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "aeeef0ed-cb7b-458c-bf9b-60b900f52d55"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('List_regions')?['body/value']",
+                "where": "@and(greaterOrEquals(int(coalesce(triggerOutputs()?['body/env_postcode'],'0')), int(first(split(item()?['env_postcoderanges'],'-')))), lessOrEquals(int(coalesce(triggerOutputs()?['body/env_postcode'],'0')), int(last(split(item()?['env_postcoderanges'],'-')))))"
+              }
+            },
+            "Region_found": {
+              "actions": {
+                "Set_region_priority_due": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "ddcf9004-6e4f-4b7a-abc5-817d8bba4c57"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "env_reports",
+                      "recordId": "@triggerOutputs()?['body/env_reportid']",
+                      "item/env_duedate": "@addHours(utcNow(), outputs('Get_category')?['body/env_targethours'])",
+                      "item/env_priority": "@coalesce(triggerOutputs()?['body/env_priority'], outputs('Get_category')?['body/env_defaultpriority'])",
+                      "item/env_Region@odata.bind": "@concat('env_regions(', first(body('Find_region'))?['env_regionid'], ')')"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Find_region": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Set_priority_due": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "c597c23d-e44d-45c1-841f-70b613798229"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "env_reports",
+                        "recordId": "@triggerOutputs()?['body/env_reportid']",
+                        "item/env_duedate": "@addHours(utcNow(), outputs('Get_category')?['body/env_targethours'])",
+                        "item/env_priority": "@coalesce(triggerOutputs()?['body/env_priority'], outputs('Get_category')?['body/env_defaultpriority'])"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "greater": [
+                  "@length(body('Find_region'))",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3c1dbccd-c71a-491e-9261-4bf3b50ef5e6"
+              },
+              "type": "If"
+            },
+            "Has_email": {
+              "actions": {
+                "Send_an_email_notification_(V3)": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "bb9dccde-6650-4a1c-90d2-a18870a6ff11"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sendmail",
+                      "operationId": "SendEmailV3",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                    },
+                    "parameters": {
+                      "request/to": "@{outputs('Set_region_priority_due')?['body/env_reporteremail']};",
+                      "request/subject": "We received your report @{triggerOutputs()?['body/env_reference']}",
+                      "request/text": "<p>Thank you for your report. Your reference number is @{triggerOutputs()?['body/env_reference']}. Please quote it if you contact us.</p>"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runtimeConfiguration": {
+                    "staticResult": {
+                      "staticResultOptions": "Enabled",
+                      "name": "Send_an_email_notification_(V3)1"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Region_found": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "equals": [
+                  "@empty(trim(coalesce(triggerOutputs()?['body/env_reporteremail'], '')))",
+                  "@false"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ffa2f773-721a-4ce6-83c1-84a2cf761797"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "21dbbda9-fc35-4612-9039-38f90678e1eb"
+          },
+          "type": "Scope"
+        },
+        "Catch": {
+          "actions": {
+            "Terminate": {
+              "runAfter": {
+                "Send_an_email_notification_(V3)_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "de62fc6d-a4e1-4728-8a03-65e3d0fda070"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed"
+              }
+            },
+            "Send_an_email_notification_(V3)_2": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "c351c075-c2ff-41e6-a4bf-37038c55bd27"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sendmail_2",
+                  "operationId": "SendEmailV3",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                },
+                "parameters": {
+                  "request/to": "NasimJani@Adelies341.onmicrosoft.com\n",
+                  "request/subject": "F1 failed",
+                  "request/text": "<p>Report @{triggerOutputs()?['body/env_reference']} – check the run history.</p>"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "staticResult": {
+                  "staticResultOptions": "Enabled",
+                  "name": "Send_an_email_notification_(V3)_20"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "84d5bed7-9382-4246-a8ef-caaca884fd15"
+          },
+          "type": "Scope"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}
