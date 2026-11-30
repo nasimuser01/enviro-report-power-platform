@@ -1,1 +1,92 @@
-progress.md
+# Progress
+
+## Current position
+**Phase 0 – Setup: DONE ✅** (21 Nov 2026) · **Phase 1 – Data: DONE ✅** (23 Nov 2026) · **Phase 2 – Staff app: DONE ✅** (27 Nov 2026)
+Now: **Phase 3 – Automation**, step 7 (export, unpack, commit)
+
+## Phase 0 checklist
+- [x] 1. Create docs files (`progress.md`, `decisions.md`, `user-stories.md`, `data-model.md`, `test-plan.md`)
+- [x] 2. Sign up for the Power Apps Developer Plan and create a developer environment with Dataverse — `EnviroReport Dev`
+- [x] 3. Install Power Platform CLI, Node.js LTS and Git; sign in with `pac auth create` — Node v24.15.0, Git 2.38.0, PAC CLI 2.16.1 (MSI), auth profile on EnviroReport Dev (crm6, Australia)
+- [x] 4. Create the publisher (`env`) and the `EnviroReport` solution — `envpublisher`, choice value prefix 78813, v1.0.0.0 unmanaged
+- [x] 5. Initialise the Git repo, export and unpack the empty solution into `solution/`, first commit — `a859520`
+
+**Phase 0 done when:** the empty solution exports and unpacks into the repo. ✅
+
+## Phase 1 checklist
+- [x] 1. Design decisions: Status Reason, notes attachments, global Priority choice
+- [x] 2. Global choice `env_priority`; tables Category and Region (organization-owned)
+- [x] 3. Report table — User/team-owned, Owner = assigned officer
+- [x] 4. Action table and relationships — Report → Action Parental
+- [x] 5. Sample data (made-up) — 6 categories, 4 regions, 10 reports in `docs/sample-data/`
+- [x] 6. Security roles (Triage Officer, Field Officer, Manager), 4 test users, Triage team — SEC-01…SEC-14 all pass
+- [x] 7. Export, unpack, commit — `059cd78`
+
+**Phase 1 done when:** each role sees only what section 5 of the proposal allows. ✅
+
+## Phase 2 checklist
+- [x] 1. Decide who can close a report — Manager closes (proposal "done when" updated)
+- [x] 2. Views: Report (Active, New, My open, Escalated, Closed) and Action; Quick Find and Lookup views updated
+- [x] 3. Forms: Report main form (sections, Actions subgrid, timeline for photos), Action quick create; attachments enabled on Report; Region and Category forms fixed 30 Nov
+- [x] 4. Business rules — BR1 coordinates pair and BR2 priority required when region set (Show Error Message, Entity, server-side); BR3 lock reporter details (All forms)
+- [x] 5. Model-driven app "EnviroReport Staff": site map (Case work, Reference data), shared with the 3 roles
+- [x] 6. Dashboard "Reports overview": 3 charts (region, category, age) + Escalated reports list; built in the classic designer
+- [x] 7. Control who can close a report — Deactivate hidden, Power Fx "Close report" for Managers only
+- [x] 8. Tests: BR-01…03, DB-01, CL-01…04, E2E-01 New → Closed by the right roles
+- [x] 9. Export, unpack, commit — `0723e7d`
+
+**Phase 2 done when:** a report goes from New to Resolved by staff, and only a Manager can close it. ✅
+
+## Phase 3 checklist
+- [x] 1. F1 New report: Region from postcode, Priority and Due date from Category (one update), email the reference — FL-01 pass
+- [x] 2. Environment variable for the staff app URL (`env_StaffAppUrl`)
+- [x] 3. F2 Assignment: email the new owner with a link — FL-02 pass
+- [x] 4. F3 Status update: email the reporter — FL-03 pass
+- [x] 5. F4 Escalation: hourly, overdue open reports → Escalated = Yes, email the region manager — FL-04 pass (idempotent on run 2)
+- [x] 6. Tests FL-01…FL-04 — all pass (emails mocked with static results)
+- [ ] 7. Export, unpack, commit
+
+**Phase 3 done when:** all 4 flows pass their test cases. ✅ (commit pending)
+
+## Session log
+
+### Session 1 – 21 Nov 2026
+- Phase 0 complete: docs, developer environment, PAC CLI, publisher and solution, Git repo, first commit `a859520`
+
+### Session 2 – 22–23 Nov 2026
+- Phase 1 complete: tables, relationships, sample data, security roles, 15 security tests, commit `059cd78`
+
+### Session 3 – 24–27 Nov 2026
+- Phase 2 complete: views, forms, business rules (corrected to server-side Show Error Message), app, dashboard, Manager-only close, E2E test, commit `0723e7d`
+
+### Session 4 – 28–30 Nov 2026
+- Phase 3: flows F1–F4 with Try/Catch scopes, environment variable, all 4 flow tests pass
+- Email: Mail connector blocked for new tenants → Office 365 Outlook actions with static results until a mailbox is ready
+- `progress.md` was accidentally emptied by a script on 25 Nov and rebuilt on 30 Nov
+
+**Next**
+- Phase 3 step 7: export, unpack, commit
+- Phase 3 interview questions
+- Then Phase 4 (Power Pages), Phase 5 (pro-code), Phase 6 (ALM)
+
+**Open questions**
+- Email actions run with static results (mocked); switch them off once the Outlook mailbox works (Microsoft 365 Business Basic trial), then re-test FL-01…FL-04 emails
+- "Only Managers close" is app-level only; a direct API call could still close a report (possible plug-in in Phase 5)
+- ER-000011 (empty test row) — delete
+- Remove the "Debug roles" command from the Report form before the demo
+- DB-02: check the dashboard as a Field Officer
+
+**Lessons**
+- `unpack --packagetype Both` needs `X.zip` and `X_managed.zip` side by side
+- Open `.md` files in VS Code, not Word (Word lock files `~$*` are in `.gitignore`)
+- Owner can't be edited in the data grid; use Assign
+- Assign fails if the new owner has no Read privilege on the table (check the user's roles in the right environment)
+- A team needs a security role before it can own records
+- Field Officer role had Append/Append To mixed up on Category and Region; found by reading the unpacked role XML
+- Timeline error "not enabled for Notes" = table attachments were off; enabled later (one-way setting)
+- Rename auto-generated subgrid labels ("New SG control…") for screen readers
+- Set Business Required is form-only even with Entity scope; use Show Error Message (Entity) for server-side validation — proved in the data grid
+- Dashboard designer canvas may not load; the classic solution explorer works. Untick Microsoft's system dashboards in the app
+- The Mail connector is restricted for new tenants; use Office 365 Outlook with a licensed mailbox
+- Region and Category main forms were empty; fixed (Category tab needed an internal name `tab_general`)
+- Read-only form fields (Due date) can be set for tests through the data grid or the Dataverse API
