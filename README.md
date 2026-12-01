@@ -1,0 +1,58 @@
+# EnviroReport
+
+Environmental incident reporting on Microsoft Power Platform. Staff triage, assign, work and close reports of illegal dumping, water pollution, injured wildlife and similar issues.
+
+> **Portfolio project with made-up data.** It is not a real government system, and it uses no real agency data, branding or logos.
+
+## What's built
+
+| Part | Technology | Status |
+|---|---|---|
+| Data model and security | Dataverse tables, global choice, autonumber, 3 security roles, owner team | ✅ Done |
+| Staff app | Model-driven app: views, forms, business rules, dashboard, Power Fx command (Manager-only close) | ✅ Done |
+| Automation | Power Automate flows F1–F4 (new report, assignment, status update, escalation) with Try/Catch, environment variable, connection references | ✅ Done |
+| Staff assistant | Copilot Studio agent grounded in Dataverse, opened from the app in a side pane | ✅ Built (live answers need Copilot Studio capacity) |
+| ALM pipeline | GitHub Actions: export from Dev, then managed release to Test and Prod with approval | 🔄 In progress |
+| Public form | Power Pages multi-step form with table permissions | ⏳ Planned |
+| Pro-code | Azure Function, custom connector, React + TypeScript code app | ⏳ Planned |
+
+## How it works
+
+1. A report comes in with a **New** status and a reference like `ER-001000`.
+2. Flow **F1** finds the region from the postcode, sets priority and a due date from the category, and sends the report to the Triage team.
+3. A triage officer assigns it to a field officer (**F2** notifies them).
+4. The field officer logs actions and moves it through **Triaged → Assigned → In Progress → Resolved** (**F3** sends status updates).
+5. Flow **F4** escalates overdue reports to managers.
+6. Only a **Manager** can close a report.
+
+## ALM
+
+- Everything lives in one unmanaged solution, `EnviroReport`, with the publisher prefix `env`.
+- Three Developer environments: **Dev**, **Test**, **Prod**.
+- **Export from Dev** (`.github/workflows/export-from-dev.yml`) exports the solution, unpacks it into `solution/EnviroReport/`, and opens a pull request to review.
+- GitHub connects with a service principal (an Entra app with an application user in each environment). The secrets are stored in GitHub Secrets, never in the repo.
+
+## Repo layout
+
+```
+.github/workflows/   GitHub Actions pipeline
+solution/            Unpacked EnviroReport solution (source of truth)
+docs/                Progress, decisions, user stories, data model, test plan, sample data
+scripts/             Helper scripts (assign test users and roles)
+api/ code-app/ connector/   Placeholders for the pro-code phase
+PROPOSAL.md          Full project proposal and phase plan
+```
+
+## Docs
+
+- [Project proposal](PROPOSAL.md)
+- [Progress](docs/progress.md)
+- [Design decisions](docs/decisions.md)
+- [User stories](docs/user-stories.md)
+- [Data model](docs/data-model.md)
+- [Test plan](docs/test-plan.md)
+- [Sample data](docs/sample-data/README.md)
+
+## Author
+
+Nasim Jani
