@@ -1,5 +1,0 @@
-kind: McpTool
-authMode: Invoker
-connectionReference: env_draft_GRiLOS.cr.shared_workiqmcp
-connectorId: /providers/Microsoft.PowerApps/apis/shared_workiqmcp
-operationId: InvokeWorkIQMCP

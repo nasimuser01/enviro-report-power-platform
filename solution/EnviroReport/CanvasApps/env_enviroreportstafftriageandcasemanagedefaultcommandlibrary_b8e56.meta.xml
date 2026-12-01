@@ -26,6 +26,6 @@
   <IntroducedVersion>1.0</IntroducedVersion>
   <CdsDependencies>{"cdsdependencies":[{"logicalname":"env_report","componenttype":1},{"logicalname":"systemuser","componenttype":1},{"logicalname":"role","componenttype":1}]}</CdsDependencies>
   <IsCustomizable>1</IsCustomizable>
-  <BackgroundImageUri>/CanvasApps/env_enviroreportstafftriageandcasemanagedefau03357_BackgroundImageUri</BackgroundImageUri>
-  <DocumentUri>/CanvasApps/env_enviroreportstafftriageandcasemanagedefau88040_DocumentUri.msapp</DocumentUri>
+  <BackgroundImageUri>/CanvasApps/env_enviroreportstafftriageandcasemanagedefau18706_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/env_enviroreportstafftriageandcasemanagedefau92959_DocumentUri.msapp</DocumentUri>
 </CanvasApp>
