@@ -1,0 +1,33 @@
+// Opens the EnviroReport Staff Assistant chat in a small side pane.
+// Call EnviroReport.openAssistant from a command bar button (Run JavaScript).
+var EnviroReport = window.EnviroReport || {};
+
+EnviroReport.openAssistant = function () {
+  // Must match the Name of your HTML web resource exactly.
+  var webResourceName = "env_env_AssistantChat";
+  var paneId = "env_assistantPane";
+
+  // If the pane is already open, just bring it to the front.
+  var existingPane = Xrm.App.sidePanes.getPane(paneId);
+  if (existingPane) {
+    existingPane.select();
+    Xrm.App.sidePanes.state = 1; // expanded
+    return;
+  }
+
+  Xrm.App.sidePanes.createPane({
+    title: "Assistant",
+    paneId: paneId,
+    canClose: true,
+    width: 400,
+    isSelected: true
+  }).then(function (pane) {
+    pane.navigate({
+      pageType: "webresource",
+      webresourceName: webResourceName
+    });
+    Xrm.App.sidePanes.state = 1; // expanded
+  });
+};
+
+window.EnviroReport = EnviroReport;

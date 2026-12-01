@@ -1,0 +1,10 @@
+<botcomponent schemaname="env_draft_GRiLOS.iqCapability.teams_PhC">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>teams</name>
+  <parentbotid>
+    <schemaname>env_enviroreportstaffassistant_j7NHdx</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

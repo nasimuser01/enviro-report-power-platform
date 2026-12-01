@@ -1,5 +1,5 @@
 <environmentvariabledefinition schemaname="env_StaffappURL">
-  <defaultvalue>https://org0a8e22ad.crm6.dynamics.com/main.aspx?appid=edbfbaa5-5de8-f111-84e9-00224818b25d</defaultvalue>
+  <defaultvalue>https://orgc25857c4.crm6.dynamics.com/main.aspx?appid=edbfbaa5-5de8-f111-84e9-00224818b25d</defaultvalue>
   <displayname default="Staff app URL">
     <label description="Staff app URL" languagecode="1033" />
   </displayname>

@@ -1,0 +1,10 @@
+<botcomponent schemaname="Default_FeedbackCollectionBotSettings_vKFlFM">
+  <componenttype>18</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Feedback</name>
+  <parentbotid>
+    <schemaname>env_enviroreportstaffassistant_j7NHdx</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

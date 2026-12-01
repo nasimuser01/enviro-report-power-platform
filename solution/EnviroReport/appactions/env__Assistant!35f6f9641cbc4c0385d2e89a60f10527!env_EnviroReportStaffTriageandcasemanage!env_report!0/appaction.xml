@@ -1,0 +1,32 @@
+<appaction uniquename="env__Assistant!35f6f9641cbc4c0385d2e89a60f10527!env_EnviroReportStaffTriageandcasemanage!env_report!0">
+  <appmoduleid>
+    <uniquename>env_EnviroReportStaffTriageandcasemanage</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Assistant">
+    <label description="Assistant" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>env_report</logicalname>
+  </contextentity>
+  <contextvalue>env_report</contextvalue>
+  <fonticon>Chat</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>Assistant!35f6f9641cbc4c0385d2e89a60f10527</name>
+  <onclickeventjavascriptfunctionname>EnviroReport.openAssistant</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>203d440c-28ed-f111-84e7-000d3ae014ff</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100012.5000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

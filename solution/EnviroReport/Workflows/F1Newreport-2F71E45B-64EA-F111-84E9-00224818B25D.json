@@ -18,15 +18,6 @@
         "api": {
           "name": "shared_sendmail"
         }
-      },
-      "shared_sendmail_2": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "env_sharedsendmail_cf988"
-        },
-        "api": {
-          "name": "shared_sendmail"
-        }
       }
     },
     "definition": {
@@ -43,14 +34,14 @@
         }
       },
       "staticResults": {
-        "Send_an_email_notification_(V3)_20": {
+        "Send_an_email_notification_(V3)1": {
           "status": "Succeeded",
           "outputs": {
             "statusCode": "OK",
             "headers": {}
           }
         },
-        "Send_an_email_notification_(V3)1": {
+        "Send_an_email_notification_(V3)_20": {
           "status": "Succeeded",
           "outputs": {
             "statusCode": "OK",
@@ -280,7 +271,7 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_sendmail_2",
+                  "connectionName": "shared_sendmail",
                   "operationId": "SendEmailV3",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
                 },

@@ -1,0 +1,30 @@
+{
+  "$kind": "BotConfiguration",
+  "settings": {
+    "WorkIqAddedByDefault": true
+  },
+  "recognizer": {
+    "$kind": "CLICopilotRecognizer"
+  },
+  "agentSettings": {
+    "$kind": "AgentSettings",
+    "model": {
+      "$kind": "ModelConfig",
+      "series": "Auto"
+    },
+    "instructions": {
+      "$kind": "Instructions",
+      "segments": [
+        {
+          "$kind": "StaticSegment",
+          "value": "\u0060\u0060\u0060\nYou help staff of an environmental reporting team.\n- Answer questions about reports, their actions and categories, using only the EnviroReport data you can access.\n- Always quote the report reference (for example ER-000003) when you talk about a report.\n- When asked to summarise a report, give: title, category, region, priority, status, owner, due date, and the latest actions.\n- If you can\u0027t find a report, say so. Never guess or invent data.\n- You can\u0027t change a report\u0027s status, assign reports or close reports. If asked, explain that staff do this in the EnviroReport Staff app.\n- Keep answers short and in plain English.\n\u0060\u0060\u0060"
+        }
+      ]
+    },
+    "enableMemory": true,
+    "web": {
+      "$kind": "WebSettings",
+      "enableWebSearch": false
+    }
+  }
+}

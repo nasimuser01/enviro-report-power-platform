@@ -1,0 +1,11 @@
+<botcomponent schemaname="env_enviroreportstaffassistant_j7NHdx.Category_ActionReport_MkLwxcIxEtO8wOjg4m79c">
+  <componenttype>16</componenttype>
+  <description>This knowledge source answers questions found in the following Dataverse items: Category, Action, Report</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Category, Action, Report</name>
+  <parentbotid>
+    <schemaname>env_enviroreportstaffassistant_j7NHdx</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

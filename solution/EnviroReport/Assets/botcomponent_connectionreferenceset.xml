@@ -1,0 +1,5 @@
+<botcomponent_connectionreferenceset>
+  <botcomponent_connectionreference botcomponentid.schemaname="env_draft_GRiLOS.tool.WorkIQMCPServer_ZVu" connectionreferenceid.connectionreferencelogicalname="env_draft_GRiLOS.cr.shared_workiqmcp">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_connectionreference>
+</botcomponent_connectionreferenceset>

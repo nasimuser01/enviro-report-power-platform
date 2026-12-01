@@ -1,0 +1,10 @@
+<dvtablesearchentity dvtablesearchentityid="89497b38-d806-448e-b3d4-dd59c87d0175">
+  <dvtablesearch>
+    <dvtablesearchid>4edf071e-ded5-48e9-85bb-c0330d2885da</dvtablesearchid>
+  </dvtablesearch>
+  <entitylogicalname>env_category</entitylogicalname>
+  <iscustomizable>0</iscustomizable>
+  <name>env_Category</name>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</dvtablesearchentity>

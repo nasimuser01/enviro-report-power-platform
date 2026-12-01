@@ -1,8 +1,8 @@
 # Progress
 
 ## Current position
-**Phase 0 – Setup: DONE ✅** (21 Nov 2026) · **Phase 1 – Data: DONE ✅** (23 Nov 2026) · **Phase 2 – Staff app: DONE ✅** (27 Nov 2026)
-Now: **Phase 3 – Automation**, step 7 (export, unpack, commit)
+**Phase 0 – Setup: DONE ✅** (21 Nov 2026) · **Phase 1 – Data: DONE ✅** (23 Nov 2026) · **Phase 2 – Staff app: DONE ✅** (27 Nov 2026) · **Phase 3 – Automation: DONE ✅** (30 Nov 2026)
+Now: **Phase 4 – Public form**, step 0 (move to the Developer environment), then step 1
 
 ## Phase 0 checklist
 - [x] 1. Create docs files (`progress.md`, `decisions.md`, `user-stories.md`, `data-model.md`, `test-plan.md`)
@@ -44,9 +44,30 @@ Now: **Phase 3 – Automation**, step 7 (export, unpack, commit)
 - [x] 4. F3 Status update: email the reporter — FL-03 pass
 - [x] 5. F4 Escalation: hourly, overdue open reports → Escalated = Yes, email the region manager — FL-04 pass (idempotent on run 2)
 - [x] 6. Tests FL-01…FL-04 — all pass (emails mocked with static results)
-- [ ] 7. Export, unpack, commit
+- [x] 7. Export, unpack, commit — `4490561` (4 flows, `env_StaffappURL`, connection references in the repo)
 
-**Phase 3 done when:** all 4 flows pass their test cases. ✅ (commit pending)
+**Phase 3 done when:** all 4 flows pass their test cases. ✅
+
+## Phase 3b checklist – AI agent (before Phase 4)
+- [ ] 1. Copilot Studio trial in the Developer environment
+- [ ] 2. Create "EnviroReport Staff Assistant" inside the EnviroReport solution
+- [ ] 3. Instructions (what it helps with; never changes status or closes reports; always quotes the reference)
+- [ ] 4. Knowledge: Dataverse tables Report, Action, Category
+- [ ] 5. Tool: agent flow "Add action to report"
+- [ ] 6. Tests AG-01…AG-04 (own report, other officer's report, add action, refuses to close)
+- [ ] 7. Export, unpack, commit; interview questions
+
+## Phase 4 checklist
+- [ ] 0. Move the solution to "Nasim Jani's Environment" (Developer, orgc25857c4.crm6) — done: import, flows on, connections, 4 users with roles, Triage team, command library shared, pac auth. To do: Staff app URL value, sample data, region managers, assignments, smoke test
+- [ ] 1. Clean up connection references: ~33 unused Office 365, 1 Gmail and 1 Mail reference left over from building; keep one Dataverse, one Mail (until Outlook) per flow
+- [ ] 2. Create the Power Pages site (developer site, private by default) and add it to the solution
+- [ ] 3. Web roles and table permissions: Anonymous can create Report, read Category
+- [ ] 4. Report form page: fields, photos (attachments, max 3), CAPTCHA
+- [ ] 5. Confirmation page
+- [ ] 6. Tests: anonymous lodge with photos; keyboard and screen reader; automated accessibility scan
+- [ ] 7. Download the site with PAC CLI, export, unpack, commit
+
+**Phase 4 done when:** an anonymous user can lodge a report with photos, and the accessibility check passes.
 
 ## Session log
 
@@ -65,9 +86,8 @@ Now: **Phase 3 – Automation**, step 7 (export, unpack, commit)
 - `progress.md` was accidentally emptied by a script on 25 Nov and rebuilt on 30 Nov
 
 **Next**
-- Phase 3 step 7: export, unpack, commit
-- Phase 3 interview questions
-- Then Phase 4 (Power Pages), Phase 5 (pro-code), Phase 6 (ALM)
+- Phase 4: Power Pages public form (Phase 3 interview questions Q14–Q16 added)
+- Then Phase 5 (pro-code), Phase 6 (ALM)
 
 **Open questions**
 - Email actions run with static results (mocked); switch them off once the Outlook mailbox works (Microsoft 365 Business Basic trial), then re-test FL-01…FL-04 emails
@@ -77,6 +97,9 @@ Now: **Phase 3 – Automation**, step 7 (export, unpack, commit)
 - DB-02: check the dashboard as a Field Officer
 
 **Lessons**
+- "EnviroReport Dev" turned out to be a trial environment (expires); always check Environment type = Developer before building
+- A new connection reference was created each time an action was added; check the solution's connection references after building flows
+- An editor tab with stale content can overwrite docs; close tabs without saving when files change on disk
 - `unpack --packagetype Both` needs `X.zip` and `X_managed.zip` side by side
 - Open `.md` files in VS Code, not Word (Word lock files `~$*` are in `.gitignore`)
 - Owner can't be edited in the data grid; use Assign
