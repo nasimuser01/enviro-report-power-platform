@@ -39,7 +39,7 @@
                     <row>
                       <cell id="{38122060-7b47-4b0c-8058-c87154945842}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="env_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_name" disabled="false" />
                       </cell>
@@ -47,7 +47,7 @@
                     <row>
                       <cell id="{1e16a563-0820-4b8c-a161-2f2365b24b9f}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Default priority" languagecode="1033" />
                         </labels>
                         <control id="env_defaultpriority" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="env_defaultpriority" disabled="false" />
                       </cell>
@@ -55,7 +55,7 @@
                     <row>
                       <cell id="{ce34e077-05e4-4219-b2ad-d3f03f206048}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Target hours" languagecode="1033" />
                         </labels>
                         <control id="env_targethours" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="env_targethours" disabled="false" />
                       </cell>

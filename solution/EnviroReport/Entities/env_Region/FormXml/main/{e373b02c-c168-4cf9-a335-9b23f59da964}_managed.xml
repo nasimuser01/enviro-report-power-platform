@@ -39,7 +39,7 @@
                     <row>
                       <cell id="{5c414f2c-67bf-4da6-bdb0-72a21fe70f4a}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="env_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_name" disabled="false" />
                       </cell>
@@ -47,7 +47,7 @@
                     <row>
                       <cell id="{7b5e0863-2f25-4c09-80ed-4449a099d329}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Postcode ranges" languagecode="1033" />
                         </labels>
                         <control id="env_postcoderanges" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_postcoderanges" disabled="false" />
                       </cell>
@@ -55,7 +55,7 @@
                     <row>
                       <cell id="{4c88e871-dd63-47d8-8c8f-5fe6137a37ee}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Manager" languagecode="1033" />
                         </labels>
                         <control id="env_manager" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="env_manager" disabled="false" />
                       </cell>

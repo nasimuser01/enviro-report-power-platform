@@ -30,7 +30,7 @@
                     <row>
                       <cell id="{4259A793-5058-4130-9940-AD91379361F6}">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
                       </cell>

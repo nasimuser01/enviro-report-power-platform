@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{702b0e57-04c8-4448-bc83-e245dea92dcb}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Title" languagecode="1033" />
                         </labels>
                         <control id="env_title" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_title" disabled="false" />
                       </cell>
@@ -31,7 +31,7 @@
                     <row>
                       <cell id="{ad32667c-c9b8-42c5-b370-62e3e37f7ee1}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Category" languagecode="1033" />
                         </labels>
                         <control id="env_category" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="env_category" disabled="false" />
                       </cell>
@@ -39,7 +39,7 @@
                     <row>
                       <cell id="{f170febd-17a6-4a9e-a748-f71d7a24684b}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="env_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="env_description" disabled="false" />
                       </cell>
@@ -55,7 +55,7 @@
                     <row>
                       <cell id="{840430d9-5697-402c-8d1d-279033da2d3a}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Location address" languagecode="1033" />
                         </labels>
                         <control id="env_locationaddress" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_locationaddress" disabled="false" />
                       </cell>
@@ -63,7 +63,7 @@
                     <row>
                       <cell id="{66c57f8b-9c7f-422b-956a-b8957af27e9f}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Postcode" languagecode="1033" />
                         </labels>
                         <control id="env_postcode" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_postcode" disabled="false" />
                       </cell>
@@ -71,7 +71,7 @@
                     <row>
                       <cell id="{43f69a5c-cf6d-4b4d-a5cb-cba1d6b4ee8e}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Region" languagecode="1033" />
                         </labels>
                         <control id="env_region" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="env_region" disabled="false" />
                       </cell>
@@ -79,7 +79,7 @@
                     <row>
                       <cell id="{dd1b07b2-eb91-4f30-80ea-87d7f81d3d2d}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Latitude" languagecode="1033" />
                         </labels>
                         <control id="env_latitude" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="env_latitude" disabled="false" />
                       </cell>
@@ -87,7 +87,7 @@
                     <row>
                       <cell id="{eee778fc-2211-4276-b063-95e9ecbfa627}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Longitude" languagecode="1033" />
                         </labels>
                         <control id="env_longitude" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="env_longitude" disabled="false" />
                       </cell>
@@ -103,13 +103,13 @@
                     <row>
                       <cell id="{65c1bae3-829a-49a1-a698-4912dc1085c7}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Reporter name" languagecode="1033" />
                         </labels>
                         <control id="env_reportername" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_reportername" disabled="false" />
                       </cell>
                       <cell id="{b355a218-5152-4046-8f23-46aa49afa43a}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Reporter email" languagecode="1033" />
                         </labels>
                         <control id="env_reporteremail" classid="{ADA2203E-B4CD-49BE-9DDF-234642B43B52}" datafieldname="env_reporteremail" disabled="false" />
                       </cell>
@@ -125,13 +125,13 @@
                     <row>
                       <cell id="{261f21a3-b9be-4af0-90c1-cb9bbb1f0353}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Priority" languagecode="1033" />
                         </labels>
                         <control id="env_priority" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="env_priority" disabled="false" />
                       </cell>
                       <cell id="{16e3c425-8f12-498b-969b-f3692fdc6fc0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Due date" languagecode="1033" />
                         </labels>
                         <control id="env_duedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="env_duedate" disabled="true" />
                       </cell>
@@ -139,7 +139,7 @@
                     <row>
                       <cell id="{f1d5faf4-618c-47e3-ac1e-b64847535508}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Escalated" languagecode="1033" />
                         </labels>
                         <control id="env_escalated" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="env_escalated" disabled="true" />
                       </cell>
@@ -155,7 +155,7 @@
                     <row>
                       <cell locklevel="0" id="{5dcf97b3-8e5e-4635-b7e2-0b9557eada2a}" rowspan="4" colspan="1" auto="false">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Actions" languagecode="1033" />
                         </labels>
                         <control indicationOfSubgrid="true" id="Subgrid_new_1" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
                           <parameters>
@@ -237,25 +237,25 @@
             </cell>
             <cell id="{c6108c0d-3a60-4583-9510-aab3dcdb35ee}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Reference" languagecode="1033" />
               </labels>
               <control id="header_env_reference" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="env_reference" disabled="false" />
             </cell>
             <cell id="{362ee0d9-f320-4886-acab-d18472769c7f}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Status Reason" languagecode="1033" />
               </labels>
               <control id="header_statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
             </cell>
             <cell id="{1ea27f5f-1613-4039-8195-e8acec4d895e}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Priority" languagecode="1033" />
               </labels>
               <control id="header_env_priority" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="env_priority" disabled="false" />
             </cell>
             <cell id="{a9ed0be6-13c0-4c7d-bdf9-33d0e1e61295}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Owner" languagecode="1033" />
               </labels>
               <control id="header_ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
             </cell>

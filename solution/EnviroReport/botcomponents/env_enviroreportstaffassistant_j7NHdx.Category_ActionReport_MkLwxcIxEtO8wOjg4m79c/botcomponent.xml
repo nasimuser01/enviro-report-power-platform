@@ -1,6 +1,12 @@
 <botcomponent schemaname="env_enviroreportstaffassistant_j7NHdx.Category_ActionReport_MkLwxcIxEtO8wOjg4m79c">
   <componenttype>16</componenttype>
-  <description>This knowledge source answers questions found in the following Dataverse items: Category, Action, Report</description>
+  <description>Contains environmental incident reports, investigation
+actions, incident categories, SLA configurations and
+regional information for the EnviroReport application.
+
+Use this source to answer questions about specific
+reports, report progress, priorities, deadlines,
+related actions and category response targets.</description>
   <iscustomizable>0</iscustomizable>
   <name>Category, Action, Report</name>
   <parentbotid>

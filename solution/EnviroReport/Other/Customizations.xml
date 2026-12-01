@@ -73,14 +73,6 @@
     </appaction_appactionrule_classicrules>
   </appaction_appactionrule_classicrulesset>
   <connectionreferences>
-    <connectionreference connectionreferencelogicalname="env_draft_GRiLOS.cr.shared_workiqmcp">
-      <connectionreferencedisplayname>env_draft_GRiLOS.cr.shared_workiqmcp</connectionreferencedisplayname>
-      <connectorid>/providers/Microsoft.PowerApps/apis/shared_workiqmcp</connectorid>
-      <iscustomizable>0</iscustomizable>
-      <promptingbehavior>0</promptingbehavior>
-      <statecode>0</statecode>
-      <statuscode>1</statuscode>
-    </connectionreference>
     <connectionreference connectionreferencelogicalname="env_sharedcommondataserviceforapps_3d2d3">
       <connectionreferencedisplayname>Microsoft Dataverse EnviroReport-3d2d3</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
