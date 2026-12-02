@@ -81,9 +81,9 @@
       <statecode>0</statecode>
       <statuscode>1</statuscode>
     </connectionreference>
-    <connectionreference connectionreferencelogicalname="env_sharedsendmail_9ec23">
-      <connectionreferencedisplayname>Mail EnviroReport-9ec23</connectionreferencedisplayname>
-      <connectorid>/providers/Microsoft.PowerApps/apis/shared_sendmail</connectorid>
+    <connectionreference connectionreferencelogicalname="env_sharedoffice365_enviro">
+      <connectionreferencedisplayname>Office 365 Outlook EnviroReport</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
       <iscustomizable>1</iscustomizable>
       <promptingbehavior>0</promptingbehavior>
       <statecode>0</statecode>

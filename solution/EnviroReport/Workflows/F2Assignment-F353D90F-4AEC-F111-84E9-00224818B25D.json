@@ -10,13 +10,13 @@
           "name": "shared_commondataserviceforapps"
         }
       },
-      "shared_sendmail": {
+      "shared_office365": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "env_sharedsendmail_9ec23"
+          "connectionReferenceLogicalName": "env_sharedoffice365_enviro"
         },
         "api": {
-          "name": "shared_sendmail"
+          "name": "shared_office365"
         }
       }
     },
@@ -33,26 +33,10 @@
           "type": "SecureObject"
         },
         "Staff app URL (env_StaffappURL)": {
-          "defaultValue": "https://org0a8e22ad.crm6.dynamics.com/main.aspx?appid=edbfbaa5-5de8-f111-84e9-00224818b25d",
+          "defaultValue": "https://orgc25857c4.crm6.dynamics.com/main.aspx?appid=40b1d2b1-4892-4031-a2cd-9329ae54773b",
           "type": "String",
           "metadata": {
             "schemaName": "env_StaffappURL"
-          }
-        }
-      },
-      "staticResults": {
-        "Send_an_email_notification_(V3)0": {
-          "status": "Succeeded",
-          "outputs": {
-            "statusCode": "OK",
-            "headers": {}
-          }
-        },
-        "Send_failure_email1": {
-          "status": "Succeeded",
-          "outputs": {
-            "statusCode": "OK",
-            "headers": {}
           }
         }
       },
@@ -114,22 +98,17 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_sendmail",
-                      "operationId": "SendEmailV3",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
                     },
                     "parameters": {
-                      "request/to": "@{outputs('Get_Owner')?['body/internalemailaddress']}",
-                      "request/subject": "Report @{triggerOutputs()?['body/env_reference']} has been assigned to you",
-                      "request/text": "<p>Hi @{outputs('Get_owner')?['body/fullname']},<br>\nReport @{triggerOutputs()?['body/env_reference']} – @{triggerOutputs()?['body/env_title']} is now yours.<br>\nOpen it: @{parameters('Staff app URL (env_StaffappURL)')}&amp;pagetype=entityrecord&amp;etn=env_report&amp;id=@{triggerOutputs()?['body/env_reportid']}</p>"
+                      "emailMessage/To": "@{outputs('Get_Owner')?['body/internalemailaddress']}",
+                      "emailMessage/Subject": "Report @{triggerOutputs()?['body/env_reference']} has been assigned to you",
+                      "emailMessage/Body": "<p>Hi @{outputs('Get_owner')?['body/fullname']},<br>\nReport @{triggerOutputs()?['body/env_reference']} – @{triggerOutputs()?['body/env_title']} is now yours.<br>\nOpen it: @{parameters('Staff app URL (env_StaffappURL)')}&amp;pagetype=entityrecord&amp;etn=env_report&amp;id=@{triggerOutputs()?['body/env_reportid']}</p>",
+                      "emailMessage/Importance": "Normal"
                     },
                     "authentication": "@parameters('$authentication')"
-                  },
-                  "runtimeConfiguration": {
-                    "staticResult": {
-                      "staticResultOptions": "Enabled",
-                      "name": "Send_an_email_notification_(V3)0"
-                    }
                   }
                 }
               },
@@ -162,22 +141,17 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_sendmail",
-                  "operationId": "SendEmailV3",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
                 },
                 "parameters": {
-                  "request/to": "NasimJani@Adelies341.onmicrosoft.com",
-                  "request/subject": "F2 failed",
-                  "request/text": "<p>Report @{triggerOutputs()?['body/env_reference']} - check the run history.</p>"
+                  "emailMessage/To": "NasimJani@Adelies341.onmicrosoft.com",
+                  "emailMessage/Subject": "F2 failed",
+                  "emailMessage/Body": "<p>Report @{triggerOutputs()?['body/env_reference']} - check the run history.</p>",
+                  "emailMessage/Importance": "Normal"
                 },
                 "authentication": "@parameters('$authentication')"
-              },
-              "runtimeConfiguration": {
-                "staticResult": {
-                  "staticResultOptions": "Enabled",
-                  "name": "Send_failure_email1"
-                }
               }
             },
             "Terminate": {
