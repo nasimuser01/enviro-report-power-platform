@@ -1,0 +1,57 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "EnviroReport Region Lookup",
+    "description": "Returns the EnviroReport region for an Australian postcode. Practice project with made-up data.",
+    "version": "1.0"
+  },
+  "host": "9x49h67x-7071.auc1.devtunnels.ms",
+  "basePath": "/api",
+  "schemes": ["https"],
+  "consumes": [],
+  "produces": ["application/json"],
+  "paths": {
+    "/region": {
+      "get": {
+        "operationId": "GetRegionByPostcode",
+        "summary": "Get region by postcode",
+        "description": "Finds the region whose postcode range contains the postcode.",
+        "parameters": [
+          {
+            "name": "postcode",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Postcode",
+            "description": "4-digit Australian postcode, for example 2153"
+          },
+          {
+            "name": "X-Tunnel-Skip-AntiPhishing-Page",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "default": "true",
+            "x-ms-visibility": "internal",
+            "description": "Skips the dev tunnel warning page. Remove when the function is deployed to Azure."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Region found",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "postcode": { "type": "string", "x-ms-summary": "Postcode" },
+                "region": { "type": "string", "x-ms-summary": "Region name" }
+              }
+            }
+          },
+          "400": { "description": "Postcode is not 4 digits" },
+          "404": { "description": "No region for this postcode" }
+        }
+      }
+    }
+  },
+  "securityDefinitions": {},
+  "security": []
+}
