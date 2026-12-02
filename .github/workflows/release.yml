@@ -1,0 +1,90 @@
+# Build a managed solution from the repo and deploy it: Test first, then Prod after approval.
+# Run it by hand: Actions tab -> "Release" -> Run workflow.
+
+name: Release
+
+on:
+  workflow_dispatch:
+
+env:
+  SOLUTION_NAME: EnviroReport
+  SOLUTION_FOLDER: solution/EnviroReport
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Install Power Platform Tools
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Pack managed solution from source
+        uses: microsoft/powerplatform-actions/pack-solution@v1
+        with:
+          solution-folder: ${{ env.SOLUTION_FOLDER }}
+          solution-file: out/${{ env.SOLUTION_NAME }}_managed.zip
+          solution-type: Managed
+
+      - name: Keep the package for the deploy jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: managed-solution
+          path: |
+            out/${{ env.SOLUTION_NAME }}_managed.zip
+            deployment-settings/
+
+  deploy-test:
+    needs: build
+    runs-on: windows-latest
+    environment: test
+    steps:
+      - name: Get the package
+        uses: actions/download-artifact@v4
+        with:
+          name: managed-solution
+
+      - name: Install Power Platform Tools
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Import to Test
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ vars.PP_TEST_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-file: out/${{ env.SOLUTION_NAME }}_managed.zip
+          use-deployment-settings-file: true
+          deployment-settings-file: deployment-settings/test.json
+          activate-plugins: true
+          run-asynchronously: true
+          max-async-wait-time: 60
+
+  deploy-prod:
+    needs: deploy-test
+    runs-on: windows-latest
+    environment: prod
+    steps:
+      - name: Get the package
+        uses: actions/download-artifact@v4
+        with:
+          name: managed-solution
+
+      - name: Install Power Platform Tools
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Import to Prod
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ vars.PP_PROD_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-file: out/${{ env.SOLUTION_NAME }}_managed.zip
+          use-deployment-settings-file: true
+          deployment-settings-file: deployment-settings/prod.json
+          activate-plugins: true
+          run-asynchronously: true
+          max-async-wait-time: 60

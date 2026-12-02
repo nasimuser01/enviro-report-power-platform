@@ -1,0 +1,35 @@
+{
+  "EnvironmentVariables": [
+    {
+      "SchemaName": "env_StaffappURL",
+      "Value": "https://enviroprod.crm6.dynamics.com/main.aspx?appname=env_EnviroReportStaffTriageandcasemanage",
+      "DefaultValue": "https://orgc25857c4.crm6.dynamics.com/main.aspx?appid=edbfbaa5-5de8-f111-84e9-00224818b25d",
+      "Name": {
+        "Default": "Staff app URL",
+        "ByLcid": {
+          "1033": "Staff app URL"
+        }
+      },
+      "TypeId": 100000000,
+      "IsRequired": false
+    }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "env_sharedcommondataserviceforapps_3d2d3",
+      "ConnectionId": "7ff9d210202d47839969fdb156e66dbe",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+    },
+    {
+      "LogicalName": "env_sharedoffice365_enviro",
+      "ConnectionId": "56ded442df4d4e24a10873fe8db8032c",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+    }
+  ],
+  "CopilotAgents": [
+    {
+      "AadGroupId": "00000000-0000-0000-0000-000000000000",
+      "Name": "env_enviroreportstaffassistant_j7NHdx"
+    }
+  ]
+}

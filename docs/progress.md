@@ -2,7 +2,8 @@
 
 ## Current position
 **Phase 0 – Setup: DONE ✅** (21 Nov 2026) · **Phase 1 – Data: DONE ✅** (23 Nov 2026) · **Phase 2 – Staff app: DONE ✅** (27 Nov 2026) · **Phase 3 – Automation: DONE ✅** (30 Nov 2026)
-Now: **Phase 4 – Public form**, step 0 (move to the Developer environment), then step 1
+**Phase 3b – AI agent: DONE for this stage ✅** (1 Dec 2026)
+Now: **Phase 6 core – ALM pipeline** (moved before Phase 4), paused at step 5 (deployment settings) until the Microsoft 365 Business Basic mailbox is provisioned
 
 ## Phase 0 checklist
 - [x] 1. Create docs files (`progress.md`, `decisions.md`, `user-stories.md`, `data-model.md`, `test-plan.md`)
@@ -49,16 +50,29 @@ Now: **Phase 4 – Public form**, step 0 (move to the Developer environment), th
 **Phase 3 done when:** all 4 flows pass their test cases. ✅
 
 ## Phase 3b checklist – AI agent (before Phase 4)
-- [ ] 1. Copilot Studio trial in the Developer environment
-- [ ] 2. Create "EnviroReport Staff Assistant" inside the EnviroReport solution
-- [ ] 3. Instructions (what it helps with; never changes status or closes reports; always quotes the reference)
-- [ ] 4. Knowledge: Dataverse tables Report, Action, Category
-- [ ] 5. Tool: agent flow "Add action to report"
-- [ ] 6. Tests AG-01…AG-04 (own report, other officer's report, add action, refuses to close)
-- [ ] 7. Export, unpack, commit; interview questions
+- [x] 1. Copilot Studio trial in the Developer environment
+- [x] 2. Create "EnviroReport Staff Assistant" inside the EnviroReport solution
+- [x] 3. Instructions (what it helps with; never changes status or closes reports; always quotes the reference)
+- [x] 4. Knowledge: Dataverse tables Report, Action, Category; authentication with Microsoft (user security applies)
+- [x] 5. Embedded in the staff app: "Assistant" command on the Reports grid and Report form opens the agent in a 400px side pane (custom page `env_AssistantChat`, kept in the app but hidden from navigation)
+- [x] 6. Published and shared with the 4 test users — reaches the agent; stops at `EnforcementUsageCredits` (needs Copilot Studio capacity)
+- [x] 7. Export, unpack, commit — `c292226`
+- [ ] 8. Later: credits; tool (agent flow "Add action to report"); tests AG-01…AG-04; interview questions
+
+## Phase 6 core checklist – ALM pipeline (moved before Phase 4)
+- [x] 1. Test and Prod Developer environments (Australia): `envirotest.crm6`, `enviroprod.crm6`; Dev renamed "EnviroReport Dev"
+- [x] 2. Service principal `EnviroReport-GitHub` (App ID `b03cef9e-…786f`) with `pac admin create-service-principal`; application user (System Administrator) in Dev, Test and Prod. Client secret expires 1 Dec 2027 — rotate before then
+- [x] 3. GitHub: secrets `PP_TENANT_ID`, `PP_APP_ID`, `PP_CLIENT_SECRET`; variables `PP_DEV_URL`, `PP_TEST_URL`, `PP_PROD_URL`; environments `test` and `prod` (required reviewer). Repo made public
+- [x] 4. Workflow "Export from Dev" (`.github/workflows/export-from-dev.yml`): export unmanaged + managed, unpack Both, branch + PR. Run #1 green (3m 24s), PR #1 merged — removed leftover files from manual unpacks
+- [ ] 5. Deployment settings `deployment-settings/test.json` and `prod.json` — created; Dataverse connection IDs and Staff app URLs filled. Waiting: switch email steps from Mail to Office 365 Outlook in Dev (Mail connector can't be created in new environments), then Outlook connection IDs for Test and Prod
+- [ ] 6. Workflow "Release": pack managed → import to Test with settings → approval → Prod
+- [ ] 7. First release; fix connection sharing for the service principal if flows don't turn on; smoke test in Test and Prod
+- [ ] 8. Update README, decisions, test plan; interview questions
+
+**Phase 6 core done when:** the managed solution deploys Dev → Test → Prod with no manual fixes.
 
 ## Phase 4 checklist
-- [ ] 0. Move the solution to "Nasim Jani's Environment" (Developer, orgc25857c4.crm6) — done: import, flows on, connections, 4 users with roles, Triage team, command library shared, pac auth. To do: Staff app URL value, sample data, region managers, assignments, smoke test
+- [x] 0. Move the solution to "Nasim Jani's Environment" (now renamed "EnviroReport Dev", Developer, orgc25857c4.crm6) — import, flows on, connections, 4 users with roles, Triage team, command library shared, pac auth, sample data, assignments, smoke test FL-01. To do: Staff app URL current value
 - [ ] 1. Clean up connection references: ~33 unused Office 365, 1 Gmail and 1 Mail reference left over from building; keep one Dataverse, one Mail (until Outlook) per flow
 - [ ] 2. Create the Power Pages site (developer site, private by default) and add it to the solution
 - [ ] 3. Web roles and table permissions: Anonymous can create Report, read Category
@@ -85,9 +99,14 @@ Now: **Phase 4 – Public form**, step 0 (move to the Developer environment), th
 - Email: Mail connector blocked for new tenants → Office 365 Outlook actions with static results until a mailbox is ready
 - `progress.md` was accidentally emptied by a script on 25 Nov and rebuilt on 30 Nov
 
+### Session 5 – 1–2 Dec 2026
+- Phase 3b: staff assistant agent built, embedded in the app as a side pane, published and shared; blocked only by credits
+- Pipeline: Test and Prod environments, service principal, GitHub secrets and environments, Export from Dev workflow (PR #1 merged), README added
+- Mail connector can't be created in Test/Prod → switching to Office 365 Outlook; M365 Business Basic trial bought 2 Dec, waiting for provisioning
+
 **Next**
-- Phase 4: Power Pages public form (Phase 3 interview questions Q14–Q16 added)
-- Then Phase 5 (pro-code), Phase 6 (ALM)
+- When the mailbox is ready: replace Mail steps with Office 365 Outlook in F1–F4 (Dev), export through the pipeline, create Outlook connections in Test and Prod, finish the settings files
+- Then the Release workflow, then Phase 4 (Power Pages), Phase 5 (pro-code)
 
 **Open questions**
 - Email actions run with static results (mocked); switch them off once the Outlook mailbox works (Microsoft 365 Business Basic trial), then re-test FL-01…FL-04 emails
@@ -97,6 +116,9 @@ Now: **Phase 4 – Public form**, step 0 (move to the Developer environment), th
 - DB-02: check the dashboard as a Field Officer
 
 **Lessons**
+- Use the Export from Dev workflow for solution changes; local unpacks over an old folder can leave stale files behind
+- Custom pages opened in a side pane must stay in the app (untick "Show in navigation" instead of removing them)
+- Embedded agents run the published version and need sharing; `EnforcementUsageCredits` means everything else works
 - "EnviroReport Dev" turned out to be a trial environment (expires); always check Environment type = Developer before building
 - A new connection reference was created each time an action was added; check the solution's connection references after building flows
 - An editor tab with stale content can overwrite docs; close tabs without saving when files change on disk
