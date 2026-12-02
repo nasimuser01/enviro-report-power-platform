@@ -12,7 +12,7 @@ Environmental incident reporting on Microsoft Power Platform. Staff triage, assi
 | Staff app | Model-driven app: views, forms, business rules, dashboard, Power Fx command (Manager-only close) | ✅ Done |
 | Automation | Power Automate flows F1–F4 (new report, assignment, status update, escalation) with Try/Catch, environment variable, connection references | ✅ Done |
 | Staff assistant | Copilot Studio agent grounded in Dataverse, opened from the app in a side pane | ✅ Built (live answers need Copilot Studio capacity) |
-| ALM pipeline | GitHub Actions: export from Dev, then managed release to Test and Prod with approval | 🔄 In progress |
+| ALM pipeline | GitHub Actions: export from Dev into a pull request; managed release to Test and Prod with approval and deployment settings | ✅ Done |
 | Public form | Power Pages multi-step form with table permissions | ⏳ Planned |
 | Pro-code | Azure Function, custom connector, React + TypeScript code app | ⏳ Planned |
 
@@ -30,12 +30,14 @@ Environmental incident reporting on Microsoft Power Platform. Staff triage, assi
 - Everything lives in one unmanaged solution, `EnviroReport`, with the publisher prefix `env`.
 - Three Developer environments: **Dev**, **Test**, **Prod**.
 - **Export from Dev** (`.github/workflows/export-from-dev.yml`) exports the solution, unpacks it into `solution/EnviroReport/`, and opens a pull request to review.
+- **Release** (`.github/workflows/release.yml`) packs a managed solution from `main`, imports it to Test, then to Prod after an approval. Each environment's connections and app URL come from `deployment-settings/`, so the flows turn on with no manual fixes.
 - GitHub connects with a service principal (an Entra app with an application user in each environment). The secrets are stored in GitHub Secrets, never in the repo.
 
 ## Repo layout
 
 ```
-.github/workflows/   GitHub Actions pipeline
+.github/workflows/   GitHub Actions pipeline (export, release)
+deployment-settings/ Connection and environment variable values for Test and Prod
 solution/            Unpacked EnviroReport solution (source of truth)
 docs/                Progress, decisions, user stories, data model, test plan, sample data
 scripts/             Helper scripts (assign test users and roles)

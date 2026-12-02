@@ -46,6 +46,22 @@ Setup: Jordan owns 3 reports, Sam owns 2, the Triage team owns 5.
 | ID | Story | Role (user) | Steps | Expected result | Result | Date |
 |---|---|---|---|---|---|---|
 | FL-01 | US-01, US-02, US-04 | Triage Officer | Create a report: Category Air pollution, Postcode 2153, reporter email, no Priority | F1 sets Region (Sydney Metro), Priority (Category default: Medium), Due date (+ target hours) in one update; reporter gets the reference by email | ✅ Pass (email mocked) – ER-000014: Sydney Metro, Medium, due 1 Dec 8:57 PM; email step uses a static result until a mailbox is ready | 30 Nov 2026 |
-| FL-02 | US-05 | Triage Officer → Field Officer | Assign a report to Jordan | F2 emails Jordan with a link to the record (check run history: To = Jordan) | | |
-| FL-03 | US-03 | Field Officer | Change Status Reason of a report that has a reporter email | F3 emails the reporter the new status; no email when there is no reporter email | | |
+| FL-02 | US-05 | Triage Officer → Field Officer | Assign a report to Jordan | F2 emails Jordan with a link to the record (check run history: To = Jordan) | ✅ Pass (email mocked) | 30 Nov 2026 |
+| FL-03 | US-03 | Field Officer | Change Status Reason of a report that has a reporter email | F3 emails the reporter the new status; no email when there is no reporter email | ✅ Pass (email mocked) | 30 Nov 2026 |
 | FL-04 | US-08 | Manager | Set a report's Due date in the past, run F4 | Escalated = Yes; region manager emailed; report shows in Escalated reports | ✅ Pass – ER-000014 (due 29/11) escalated; mocked email To manager@…; run 2 looped 0 times (no double escalation) | 30 Nov 2026 |
+
+## Phase 6 core – ALM pipeline
+
+Environments: Dev `orgc25857c4.crm6`, Test `envirotest.crm6`, Prod `enviroprod.crm6`.
+
+| ID | Story | Role (user) | Steps | Expected result | Result | Date |
+|---|---|---|---|---|---|---|
+| ALM-01 | – | Nasim (GitHub) | Run "Export from Dev" | Export, unpack and a pull request with only the Dev changes | ✅ Pass – PR #1 and PR #3 | 1–2 Dec 2026 |
+| ALM-02 | – | Nasim (GitHub) | Run "Release" | Managed solution packed from `main` and imported to Test; Prod waits for approval | ✅ Pass – after sharing the connections with the service principal | 2 Dec 2026 |
+| ALM-03 | – | Nasim (GitHub) | Approve the `prod` deployment | Imported to Prod; F1–F4 on; app opens | ✅ Pass | 2 Dec 2026 |
+| ALM-04 | – | Admin (Test) | Open the EnviroReport Staff app in Test | App loads | ✅ Pass | 2 Dec 2026 |
+| ALM-05 | US-01, US-04 | Admin (Test) | Create a report: postcode in Sydney Metro, own email, no Priority | F1 sets Sydney Metro, Medium, due +72h; real confirmation email | ✅ Pass – ER-001000, email at 20:17 | 2 Dec 2026 |
+| ALM-06 | US-05 | Admin (Test) | Change the report's owner | F2 sends a real email; the link opens Test (deployment settings value) | ✅ Pass – email at 20:20 | 2 Dec 2026 |
+| ALM-07 | US-03 | Admin (Test) | Change the report's status | F3 sends the reporter a real email | ✅ Pass – email at 20:20 | 2 Dec 2026 |
+| ALM-08 | US-08 | Admin (Test) | Set a region manager; make a report overdue; run F4 | Escalated = Yes; manager gets a real email | ⏳ Not run – no region manager in Test yet | |
+

@@ -3,7 +3,8 @@
 ## Current position
 **Phase 0 – Setup: DONE ✅** (21 Nov 2026) · **Phase 1 – Data: DONE ✅** (23 Nov 2026) · **Phase 2 – Staff app: DONE ✅** (27 Nov 2026) · **Phase 3 – Automation: DONE ✅** (30 Nov 2026)
 **Phase 3b – AI agent: DONE for this stage ✅** (1 Dec 2026)
-Now: **Phase 6 core – ALM pipeline** (moved before Phase 4), paused at step 5 (deployment settings) until the Microsoft 365 Business Basic mailbox is provisioned
+**Phase 6 core – ALM pipeline: DONE ✅** (2 Dec 2026)
+Now: interview prep (Fri 4 Dec). Next build phase: **Phase 4 – Power Pages**
 
 ## Phase 0 checklist
 - [x] 1. Create docs files (`progress.md`, `decisions.md`, `user-stories.md`, `data-model.md`, `test-plan.md`)
@@ -64,12 +65,12 @@ Now: **Phase 6 core – ALM pipeline** (moved before Phase 4), paused at step 5 
 - [x] 2. Service principal `EnviroReport-GitHub` (App ID `b03cef9e-…786f`) with `pac admin create-service-principal`; application user (System Administrator) in Dev, Test and Prod. Client secret expires 1 Dec 2027 — rotate before then
 - [x] 3. GitHub: secrets `PP_TENANT_ID`, `PP_APP_ID`, `PP_CLIENT_SECRET`; variables `PP_DEV_URL`, `PP_TEST_URL`, `PP_PROD_URL`; environments `test` and `prod` (required reviewer). Repo made public
 - [x] 4. Workflow "Export from Dev" (`.github/workflows/export-from-dev.yml`): export unmanaged + managed, unpack Both, branch + PR. Run #1 green (3m 24s), PR #1 merged — removed leftover files from manual unpacks
-- [ ] 5. Deployment settings `deployment-settings/test.json` and `prod.json` — created; Dataverse connection IDs and Staff app URLs filled. Waiting: switch email steps from Mail to Office 365 Outlook in Dev (Mail connector can't be created in new environments), then Outlook connection IDs for Test and Prod
-- [ ] 6. Workflow "Release": pack managed → import to Test with settings → approval → Prod
-- [ ] 7. First release; fix connection sharing for the service principal if flows don't turn on; smoke test in Test and Prod
-- [ ] 8. Update README, decisions, test plan; interview questions
+- [x] 5. Deployment settings `deployment-settings/test.json` and `prod.json`: Dataverse and Office 365 Outlook connection IDs, Staff app URL (`appname=`). Email moved from Mail to Office 365 Outlook in F1–F4 (Mail connections can't be created in new environments); static results off, real emails from Dev (PR #3)
+- [x] 6. Workflow "Release" (`.github/workflows/release.yml`): pack managed from `main` → import to Test with settings → approval → Prod
+- [x] 7. First release green to Test and Prod after the connections were shared with the service principal; F1–F4 on in both. Smoke test in Test: F1, F2, F3 pass with real emails (ALM-01…ALM-07). F4 not tested in Test (no region manager yet)
+- [x] 8. README, decisions, test plan, interview questions updated
 
-**Phase 6 core done when:** the managed solution deploys Dev → Test → Prod with no manual fixes.
+**Phase 6 core done when:** the managed solution deploys Dev → Test → Prod with no manual fixes. ✅ (one-time setup: share the connections with the service principal)
 
 ## Phase 4 checklist
 - [x] 0. Move the solution to "Nasim Jani's Environment" (now renamed "EnviroReport Dev", Developer, orgc25857c4.crm6) — import, flows on, connections, 4 users with roles, Triage team, command library shared, pac auth, sample data, assignments, smoke test FL-01. To do: Staff app URL current value
@@ -104,11 +105,15 @@ Now: **Phase 6 core – ALM pipeline** (moved before Phase 4), paused at step 5 
 - Pipeline: Test and Prod environments, service principal, GitHub secrets and environments, Export from Dev workflow (PR #1 merged), README added
 - Mail connector can't be created in Test/Prod → switching to Office 365 Outlook; M365 Business Basic trial bought 2 Dec, waiting for provisioning
 
-**Next**
+- 2 Dec (evening): real emails in Dev; Release workflow; first release Dev → Test → Prod; smoke test in Test (F1–F3 pass)
+
+**Next (old, done)**
 - When the mailbox is ready: replace Mail steps with Office 365 Outlook in F1–F4 (Dev), export through the pipeline, create Outlook connections in Test and Prod, finish the settings files
 - Then the Release workflow, then Phase 4 (Power Pages), Phase 5 (pro-code)
 
 **Open questions**
+- F4 in Test: set a Manager on one region, then run F4 with an overdue report (ALM-08)
+- Users and roles in Test/Prod: run `scripts/assign-users.ps1` against each environment when needed
 - Email actions run with static results (mocked); switch them off once the Outlook mailbox works (Microsoft 365 Business Basic trial), then re-test FL-01…FL-04 emails
 - "Only Managers close" is app-level only; a direct API call could still close a report (possible plug-in in Phase 5)
 - ER-000011 (empty test row) — delete
@@ -116,6 +121,9 @@ Now: **Phase 6 core – ALM pipeline** (moved before Phase 4), paused at step 5 
 - DB-02: check the dashboard as a Field Officer
 
 **Lessons**
+- A pipeline imports as the service principal, so the target environment's connections must be shared with it, or the flows can't turn on
+- "Re-run" in GitHub Actions repeats the old commit and inputs; use "Run workflow" for a fresh export
+- Static results carry over when you swap an action's connector; check them after the swap
 - Use the Export from Dev workflow for solution changes; local unpacks over an old folder can leave stale files behind
 - Custom pages opened in a side pane must stay in the app (untick "Show in navigation" instead of removing them)
 - Embedded agents run the published version and need sharing; `EnforcementUsageCredits` means everything else works

@@ -34,3 +34,6 @@ Short log of choices and why. Newest at the bottom.
 | 1 Dec 2026 | Solution changes reach `main` only through the Export from Dev workflow (branch + pull request) | One clean, reviewable path; the first run removed leftover files from manual unpacks |
 | 2 Dec 2026 | Replace the Mail connector with Office 365 Outlook in all flows; M365 Business Basic trial for a mailbox | Mail connections can't be created in new environments, so Test/Prod imports would fail |
 | 2 Dec 2026 | Staff app URL uses `main.aspx?appname=env_EnviroReportStaffTriageandcasemanage` per environment | The unique name is the same in every environment; avoids depending on an app GUID |
+| 2 Dec 2026 | Release builds the managed solution from `main` (pack), not from Dev | What ships is exactly what was reviewed and merged |
+| 2 Dec 2026 | Test and Prod connections are created by Nasim and shared with the service principal; their IDs live in the deployment settings files | The pipeline imports as the service principal, so it needs use of the connections to turn the flows on. Connection IDs aren't secrets |
+| 2 Dec 2026 | Smoke tests run in Test only; Prod stays without test data | Prod acts like a live system |
