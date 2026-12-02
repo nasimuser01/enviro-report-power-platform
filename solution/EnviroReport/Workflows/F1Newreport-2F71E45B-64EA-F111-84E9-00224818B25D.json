@@ -10,14 +10,14 @@
           "name": "shared_commondataserviceforapps"
         }
       },
-      "shared_sendmail": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "env_sharedsendmail_9ec23"
-        },
+      "shared_office365": {
         "api": {
-          "name": "shared_sendmail"
-        }
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "env_sharedoffice365_enviro"
+        },
+        "runtimeSource": "embedded"
       }
     },
     "definition": {
@@ -205,14 +205,15 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_sendmail",
-                      "operationId": "SendEmailV3",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
                     },
                     "parameters": {
-                      "request/to": "@{outputs('Set_region_priority_due')?['body/env_reporteremail']};",
-                      "request/subject": "We received your report @{triggerOutputs()?['body/env_reference']}",
-                      "request/text": "<p>Thank you for your report. Your reference number is @{triggerOutputs()?['body/env_reference']}. Please quote it if you contact us.</p>"
+                      "emailMessage/To": "@{outputs('Set_region_priority_due')?['body/env_reporteremail']};",
+                      "emailMessage/Subject": "We received your report @{triggerOutputs()?['body/env_reference']}",
+                      "emailMessage/Body": "<p>Thank you for your report. Your reference number is @{triggerOutputs()?['body/env_reference']}. Please quote it if you contact us.</p>",
+                      "emailMessage/Importance": "Normal"
                     },
                     "authentication": "@parameters('$authentication')"
                   },
@@ -271,14 +272,15 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_sendmail",
-                  "operationId": "SendEmailV3",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
                 },
                 "parameters": {
-                  "request/to": "NasimJani@Adelies341.onmicrosoft.com\n",
-                  "request/subject": "F1 failed",
-                  "request/text": "<p>Report @{triggerOutputs()?['body/env_reference']} – check the run history.</p>"
+                  "emailMessage/To": "NasimJani@Adelies341.onmicrosoft.com",
+                  "emailMessage/Subject": "F1 failed",
+                  "emailMessage/Body": "<p>Report @{triggerOutputs()?['body/env_reference']} – check the run history.</p>",
+                  "emailMessage/Importance": "Normal"
                 },
                 "authentication": "@parameters('$authentication')"
               },

@@ -1,15 +1,6 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_sendmail": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "env_sharedsendmail_9ec23"
-        },
-        "api": {
-          "name": "shared_sendmail"
-        }
-      },
       "shared_commondataserviceforapps": {
         "runtimeSource": "embedded",
         "connection": {
@@ -18,6 +9,15 @@
         "api": {
           "name": "shared_commondataserviceforapps"
         }
+      },
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "env_sharedoffice365_enviro"
+        },
+        "runtimeSource": "embedded"
       }
     },
     "definition": {
@@ -84,14 +84,15 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_sendmail",
-                      "operationId": "SendEmailV3",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
                     },
                     "parameters": {
-                      "request/to": "@{triggerOutputs()?['body/env_reporteremail']}",
-                      "request/subject": "Update on your report @{triggerOutputs()?['body/env_reference']}",
-                      "request/text": "<p>The status of your report \"@{triggerOutputs()?['body/env_title']}\" is now: @{triggerOutputs()?['body/_statuscode_label']}.<br>\nThank you for helping protect the environment.</p>"
+                      "emailMessage/To": "@{triggerOutputs()?['body/env_reporteremail']}",
+                      "emailMessage/Subject": "Update on your report @{triggerOutputs()?['body/env_reference']}",
+                      "emailMessage/Body": "<p>The status of your report \"@{triggerOutputs()?['body/env_title']}\" is now: @{triggerOutputs()?['body/_statuscode_label']}.<br>\nThank you for helping protect the environment.</p>",
+                      "emailMessage/Importance": "Normal"
                     },
                     "authentication": "@parameters('$authentication')"
                   },
@@ -133,14 +134,15 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_sendmail",
-                  "operationId": "SendEmailV3",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
                 },
                 "parameters": {
-                  "request/to": "NasimJani@Adelies341.onmicrosoft.com",
-                  "request/subject": "F3 failed",
-                  "request/text": "<p>Report @{triggerOutputs()?['body/env_reference']} - check the run history.</p>"
+                  "emailMessage/To": "NasimJani@Adelies341.onmicrosoft.com",
+                  "emailMessage/Subject": "F3 failed",
+                  "emailMessage/Body": "<p>Report @{triggerOutputs()?['body/env_reference']} - check the run history.</p>",
+                  "emailMessage/Importance": "Normal"
                 },
                 "authentication": "@parameters('$authentication')"
               },

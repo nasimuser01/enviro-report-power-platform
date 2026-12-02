@@ -10,14 +10,14 @@
           "name": "shared_commondataserviceforapps"
         }
       },
-      "shared_sendmail": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "env_sharedsendmail_9ec23"
-        },
+      "shared_office365": {
         "api": {
-          "name": "shared_sendmail"
-        }
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "env_sharedoffice365_enviro"
+        },
+        "runtimeSource": "embedded"
       }
     },
     "definition": {
@@ -114,14 +114,15 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_sendmail",
-                      "operationId": "SendEmailV3",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
                     },
                     "parameters": {
-                      "request/to": "@{outputs('Get_Owner')?['body/internalemailaddress']}",
-                      "request/subject": "Report @{triggerOutputs()?['body/env_reference']} has been assigned to you",
-                      "request/text": "<p>Hi @{outputs('Get_owner')?['body/fullname']},<br>\nReport @{triggerOutputs()?['body/env_reference']} – @{triggerOutputs()?['body/env_title']} is now yours.<br>\nOpen it: @{parameters('Staff app URL (env_StaffappURL)')}&amp;pagetype=entityrecord&amp;etn=env_report&amp;id=@{triggerOutputs()?['body/env_reportid']}</p>"
+                      "emailMessage/To": "@{outputs('Get_Owner')?['body/internalemailaddress']}",
+                      "emailMessage/Subject": "Report @{triggerOutputs()?['body/env_reference']} has been assigned to you",
+                      "emailMessage/Body": "<p>Hi @{outputs('Get_owner')?['body/fullname']},<br>\nReport @{triggerOutputs()?['body/env_reference']} – @{triggerOutputs()?['body/env_title']} is now yours.<br>\nOpen it: @{parameters('Staff app URL (env_StaffappURL)')}&amp;pagetype=entityrecord&amp;etn=env_report&amp;id=@{triggerOutputs()?['body/env_reportid']}</p>",
+                      "emailMessage/Importance": "Normal"
                     },
                     "authentication": "@parameters('$authentication')"
                   },
@@ -162,14 +163,15 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_sendmail",
-                  "operationId": "SendEmailV3",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
                 },
                 "parameters": {
-                  "request/to": "NasimJani@Adelies341.onmicrosoft.com",
-                  "request/subject": "F2 failed",
-                  "request/text": "<p>Report @{triggerOutputs()?['body/env_reference']} - check the run history.</p>"
+                  "emailMessage/To": "NasimJani@Adelies341.onmicrosoft.com",
+                  "emailMessage/Subject": "F2 failed",
+                  "emailMessage/Body": "<p>Report @{triggerOutputs()?['body/env_reference']} - check the run history.</p>",
+                  "emailMessage/Importance": "Normal"
                 },
                 "authentication": "@parameters('$authentication')"
               },
