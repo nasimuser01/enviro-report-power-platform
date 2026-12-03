@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "appId": null,
+  "appDisplayName": "EnviroReport My Cases",
+  "region": "prod",
+  "appType": "CodeApp",
+  "environmentId": "2009e2e7-0f8a-e81f-862f-e4dc62d1d1c9",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {},
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "reports": {
+          "entitySetName": "env_reports",
+          "logicalName": "env_report",
+          "isHidden": false
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
+}
