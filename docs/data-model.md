@@ -1,73 +1,58 @@
-# Data model (Dataverse)
+# Data model
 
-Publisher prefix: `env` · Solution: `EnviroReport`
-Source: section 6 of `PROPOSAL.md`. Built in Phase 1.
+Publisher prefix `env` · Solution `EnviroReport`
 
-## Tables
+## Report (`env_report`) – user or team owned
 
-### Report (`env_report`)
-| Display name | Logical name | Type | Required | Notes |
-|---|---|---|---|---|
-| Reference | `env_reference` | Autonumber | System | Format `ER-{SEQNUM:6}` |
-| Title | `env_title` | Text (primary name) | Yes | |
-| Description | `env_description` | Multiline text | Yes | |
-| Category | `env_category` | Lookup → Category | Yes | |
-| Region | `env_region` | Lookup → Region | No | Set by flow F1 from postcode |
-| Priority | `env_priority` | Choice (global `env_priority`) | No | Low, Medium, High, Critical |
-| Status | `statecode` / `statuscode` | Built-in Status + Status Reason | System | Active: New, Triaged, Assigned, In Progress, Resolved · Inactive: Closed |
-| Location address | `env_locationaddress` | Text | No | |
-| Postcode | `env_postcode` | Text | No | |
-| Latitude | `env_latitude` | Decimal | No | |
-| Longitude | `env_longitude` | Decimal | No | |
-| Reporter name | `env_reportername` | Text | No | Anonymous allowed |
-| Reporter email | `env_reporteremail` | Email | No | |
-| Assigned officer | `ownerid` (built-in Owner) | Owner (User or Team) | System | New reports owned by Triage team; assigning = changing Owner. Flow F2 triggers on Owner change |
-| Due date | `env_duedate` | Date and time | No | Calculated from priority |
-| Escalated | `env_escalated` | Yes/No | No | Default No |
-| Photos | — | Notes attachments | No | Max 3 (set on the Power Pages form). Enable attachments when creating the table |
-
-### Category (`env_category`)
-| Display name | Logical name | Type | Notes |
+| Column | Logical name | Type | Notes |
 |---|---|---|---|
-| Name | `env_name` | Text (primary name) | |
-| Default priority | `env_defaultpriority` | Choice (global `env_priority`) | |
-| Target hours | `env_targethours` | Whole number | Used to calculate due date |
+| Reference | `env_reference` | Autonumber | `ER-{SEQNUM:6}` |
+| Title | `env_title` | Text (primary) | Required |
+| Description | `env_description` | Multiline text | Required |
+| Category | `env_category` | Lookup → Category | Required |
+| Region | `env_region` | Lookup → Region | Set by F1 from the postcode |
+| Priority | `env_priority` | Choice (global) | Low, Medium, High, Critical |
+| Status | `statecode` / `statuscode` | Built-in | Active: New, Triaged, Assigned, In Progress, Resolved · Inactive: Closed |
+| Location address | `env_locationaddress` | Text | |
+| Postcode | `env_postcode` | Text | |
+| Latitude / Longitude | `env_latitude` / `env_longitude` | Decimal | Both or neither (BR1) |
+| Reporter name / email | `env_reportername` / `env_reporteremail` | Text / Email | Optional |
+| Due date | `env_duedate` | Date and time | Set by F1 from Category target hours |
+| Escalated | `env_escalated` | Yes/No | Set by F4 |
+| Owner | `ownerid` | Owner | Assigned officer; new reports owned by the Triage team |
+| Photos | – | Notes attachments | Max 3 on the public form |
 
-### Region (`env_region`)
-| Display name | Logical name | Type | Notes |
+## Category (`env_category`) – organization owned
+
+| Column | Logical name | Type |
+|---|---|---|
+| Name | `env_name` | Text (primary) |
+| Default priority | `env_defaultpriority` | Choice (global `env_priority`) |
+| Target hours | `env_targethours` | Whole number |
+
+## Region (`env_region`) – organization owned
+
+| Column | Logical name | Type | Notes |
 |---|---|---|---|
-| Name | `env_name` | Text (primary name) | |
-| Postcode ranges | `env_postcoderanges` | Text | e.g. `2000-2234` |
+| Name | `env_name` | Text (primary) | |
+| Postcode ranges | `env_postcoderanges` | Text | e.g. `2000-2249` |
 | Manager | `env_manager` | Lookup → User | Receives escalations |
 
-### Action (`env_action`)
-| Display name | Logical name | Type | Notes |
+## Action (`env_action`) – user or team owned
+
+| Column | Logical name | Type | Notes |
 |---|---|---|---|
+| Subject | `env_subject` | Text (primary) | |
 | Report | `env_report` | Lookup → Report | Required |
-| Action type | `env_actiontype` | Choice | Options to decide in Phase 1 |
+| Action type | `env_actiontype` | Choice | Site visit, Phone call, Email, Clean-up arranged, Referral |
 | Notes | `env_notes` | Multiline text | |
 | Action date | `env_actiondate` | Date and time | |
-| Done by | `env_doneby` | Lookup → User | |
+| Done by | `createdby` | Built-in | No extra User lookup |
 
 ## Relationships
-| Parent | Child | Type |
-|---|---|---|
-| Category | Report | 1–N |
-| Region | Report | 1–N |
-| Report | Action | 1–N |
 
-## Global choices
-| Name | Logical name | Options (value) |
-|---|---|---|
-| Priority | `env_priority` | Low, Medium, High, Critical (values start at 788130000) |
-
-## Ownership
-| Table | Ownership |
+| Parent → Child | Type |
 |---|---|
-| Category | Organization |
-| Region | Organization |
-| Report | User or team (Owner = assigned officer) |
-| Action | To decide before creating |
-
-## Open questions (Phase 1)
-- Action type options
+| Category → Report | Referential |
+| Region → Report | Referential |
+| Report → Action | Parental (assign, share and delete cascade) |
