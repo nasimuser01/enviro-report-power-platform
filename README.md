@@ -14,7 +14,7 @@ Environmental incident reporting on Microsoft Power Platform. Staff triage, assi
 | Staff assistant | Copilot Studio agent grounded in Dataverse, opened from the app in a side pane | ✅ Built (live answers need Copilot Studio capacity) |
 | ALM pipeline | GitHub Actions: export from Dev into a pull request; managed release to Test and Prod with approval and deployment settings | ✅ Done |
 | Public form | Power Pages multi-step form with table permissions | ⏳ Planned |
-| Pro-code | Azure Function, custom connector, React + TypeScript code app | ⏳ Planned |
+| Pro-code | Azure Function (TypeScript), custom connector (OpenAPI), "My cases" code app (React + TypeScript) | 🔄 Working in Dev; not yet in the pipeline |
 
 ## How it works
 
@@ -24,6 +24,12 @@ Environmental incident reporting on Microsoft Power Platform. Staff triage, assi
 4. The field officer logs actions and moves it through **Triaged → Assigned → In Progress → Resolved** (**F3** sends status updates).
 5. Flow **F4** escalates overdue reports to managers.
 6. Only a **Manager** can close a report.
+
+## Pro-code
+
+- **Region lookup function** (`api/`): an Azure Function in TypeScript. `GET /api/region?postcode=2153` returns `{ "postcode": "2153", "region": "Sydney Metro" }`. It validates the input and returns 400 for a bad postcode and 404 when no region matches. Run it with `npm install` and `npm start` (Azure Functions Core Tools 4).
+- **Custom connector** (`connector/region-lookup.swagger.json`): an OpenAPI 2.0 definition with one action, `GetRegionByPostcode`. It's in the EnviroReport solution and was tested from Power Platform through a dev tunnel. Next: deploy the function to Azure, secure it with Entra ID, and set the host per environment.
+- **"My cases" code app** (`code-app/`): a React + TypeScript app that runs inside Power Apps, built with the Power Apps CLI (`pa`). It reads open reports from Dataverse through the generated `Env_reportsService`, sorts them by due date and flags overdue ones. Dataverse security decides which reports each user sees. Run it with `npm install` and `pa app run`, then open the Local Play URL.
 
 ## ALM
 
@@ -41,7 +47,9 @@ deployment-settings/ Connection and environment variable values for Test and Pro
 solution/            Unpacked EnviroReport solution (source of truth)
 docs/                Progress, decisions, user stories, data model, test plan, sample data
 scripts/             Helper scripts (assign test users and roles)
-api/ code-app/ connector/   Placeholders for the pro-code phase
+api/                 Azure Function (TypeScript): region lookup
+connector/           Custom connector OpenAPI definition
+code-app/            "My cases" code app (React + TypeScript)
 PROPOSAL.md          Full project proposal and phase plan
 ```
 

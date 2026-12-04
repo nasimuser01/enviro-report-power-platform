@@ -4,7 +4,8 @@
 **Phase 0 – Setup: DONE ✅** (21 Nov 2026) · **Phase 1 – Data: DONE ✅** (23 Nov 2026) · **Phase 2 – Staff app: DONE ✅** (27 Nov 2026) · **Phase 3 – Automation: DONE ✅** (30 Nov 2026)
 **Phase 3b – AI agent: DONE for this stage ✅** (1 Dec 2026)
 **Phase 6 core – ALM pipeline: DONE ✅** (2 Dec 2026)
-Now: interview prep (Fri 4 Dec). Next build phase: **Phase 4 – Power Pages**
+**Phase 5 – Pro-code: minimum version working in Dev 🔄** (3–4 Dec 2026)
+Now: Phase 5 finish (push the code app into the solution, deploy the function) or Phase 4 – Power Pages
 
 ## Phase 0 checklist
 - [x] 1. Create docs files (`progress.md`, `decisions.md`, `user-stories.md`, `data-model.md`, `test-plan.md`)
@@ -72,6 +73,16 @@ Now: interview prep (Fri 4 Dec). Next build phase: **Phase 4 – Power Pages**
 
 **Phase 6 core done when:** the managed solution deploys Dev → Test → Prod with no manual fixes. ✅ (one-time setup: share the connections with the service principal)
 
+## Phase 5 checklist – Pro-code (minimum first)
+- [x] 1. Azure Function `regionLookup` in TypeScript (`api/`): validates the postcode, 400/404/200; runs locally — `ef6ae5e`
+- [x] 2. Dev tunnel (VS Code port forwarding, public); `X-Tunnel-Skip-AntiPhishing-Page` header for API calls; tested with curl
+- [x] 3. Custom connector from OpenAPI (`connector/region-lookup.swagger.json`) inside the solution; Test operation 200 — `47c49a2`
+- [x] 4. Code app "My cases" (`code-app/`) with the new Power Apps CLI (`pa`): Dataverse data source `env_report`, open reports by due date, overdue badge; runs in Local Play — `902cca2`
+- [ ] 5. `npm run build` + `pa app push` into the EnviroReport solution
+- [ ] 6. Deploy the function to Azure, secure it (Entra ID or function key), host from an environment variable; call it from F1
+- [ ] 7. Plug-in for "only Managers close" (server-side)
+- [ ] 8. Tests, docs, interview questions
+
 ## Phase 4 checklist
 - [x] 0. Move the solution to "Nasim Jani's Environment" (now renamed "EnviroReport Dev", Developer, orgc25857c4.crm6) — import, flows on, connections, 4 users with roles, Triage team, command library shared, pac auth, sample data, assignments, smoke test FL-01. To do: Staff app URL current value
 - [ ] 1. Clean up connection references: ~33 unused Office 365, 1 Gmail and 1 Mail reference left over from building; keep one Dataverse, one Mail (until Outlook) per flow
@@ -107,6 +118,9 @@ Now: interview prep (Fri 4 Dec). Next build phase: **Phase 4 – Power Pages**
 
 - 2 Dec (evening): real emails in Dev; Release workflow; first release Dev → Test → Prod; smoke test in Test (F1–F3 pass)
 
+### Session 6 – 3–4 Dec 2026
+- Phase 5 minimum: Azure Function, dev tunnel, custom connector, code app — all working in Dev
+
 **Next (old, done)**
 - When the mailbox is ready: replace Mail steps with Office 365 Outlook in F1–F4 (Dev), export through the pipeline, create Outlook connections in Test and Prod, finish the settings files
 - Then the Release workflow, then Phase 4 (Power Pages), Phase 5 (pro-code)
@@ -121,6 +135,9 @@ Now: interview prep (Fri 4 Dec). Next build phase: **Phase 4 – Power Pages**
 - DB-02: check the dashboard as a Field Officer
 
 **Lessons**
+- Code apps must run inside the Power Apps host (Local Play URL); opening the Vite dev server directly has no Dataverse connection
+- `pa app init` and `pa app add data-source` must run inside the code app folder (it writes `power.config.json` there)
+- The code app SDK returned choice values as numbers; use the generated label maps to show text
 - A pipeline imports as the service principal, so the target environment's connections must be shared with it, or the flows can't turn on
 - "Re-run" in GitHub Actions repeats the old commit and inputs; use "Run workflow" for a fresh export
 - Static results carry over when you swap an action's connector; check them after the swap
